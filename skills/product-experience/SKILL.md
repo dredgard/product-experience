@@ -3,7 +3,7 @@ name: product-experience
 description: Use quando houver PRD, UX/UI, telas, layout, wireframe, protótipo, handoff para spec ou retomada de projeto (PROJECT_STATUS.md), inclusive no brainstorming de features com interface.
 ---
 
-# Product Experience v3.0
+# Product Experience v3.0.1
 
 ## Visão geral
 Consultoria crítica de produto e UX/UI que garante duas coisas: (1) interfaces com qualidade visual intencional, não genéricas; (2) estado do projeto verificável, sem declarar como concluído o que não foi produzido, verificado e aprovado.
@@ -27,7 +27,7 @@ Se o Superpowers estiver disponível, esta Skill **não cria um fluxo paralelo**
 | Visual companion | Mostrar 2–3 direções visuais lado a lado (layout, densidade, paleta) em vez de descrevê-las. Seguir as regras do próprio `brainstorming`: oferecer só quando a pergunta for visual, em mensagem própria |
 | Spec (`docs/superpowers/specs/…-design.md`) | Seção obrigatória **"UX/UI"** no formato de `visual-quality.md` |
 | `writing-plans` | Cada tarefa de UI cita os tokens e os critérios visuais de aceite da spec |
-| `verification-before-completion` | QA visual: rodar o app e conferir screenshots em 375/768/1280 contra a spec |
+| `verification-before-completion` | QA visual: rodar o app e conferir contra a spec, dentro do orçamento de capturas de `visual-quality.md` §9 |
 
 Sem Superpowers: ver "Ambientes sem Superpowers" no fim deste arquivo. Ordem das fases: PRD → UX/UI → spec → implementação.
 
@@ -54,6 +54,16 @@ Um por projeto, atualizado a cada etapa. Modelo em `project-status-template.md`.
 - Status por entregável, de forma independente: não iniciado | em elaboração | produzido | validado | aprovado | bloqueado.
 - "Produzido" ≠ "aprovado"; "documentado" ≠ "implementado"; "especificado" ≠ "gerado".
 - Nunca usar "concluído" sem evidência do critério de aceite.
+- O `PROJECT_STATUS.md` é um arquivo do projeto. No chat entram só as linhas de status que mudaram.
+
+## Formato da resposta no chat
+Os entregáveis longos (spec, mockup HTML, `PROJECT_STATUS.md`) vão em **arquivos**. A resposta no chat é composta, nesta ordem, por:
+1. **Entregue:** uma linha por arquivo, com caminho e status (ex.: `mockup-cadastro.html`: produzido, não aprovado).
+2. **Confirme:** até 5 premissas que o usuário precisa validar, uma linha cada.
+3. **Pendências:** o que impede a aprovação ou o handoff.
+4. **Próxima ação:** uma frase.
+
+Quando o ambiente não permitir criar arquivos, os entregáveis vêm depois dessa resposta, cada um num bloco com o nome do arquivo como título.
 
 ## Protocolo de retomada
 1. Recuperar PRD, spec, entregáveis, `PROJECT_STATUS.md` e decisões mais recentes.

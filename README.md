@@ -32,6 +32,7 @@ docs/INSTALACAO.md             manual de instalação
 3. O GitHub Actions gera o `product-experience.zip` e o anexa ao Release.
 
 ## Histórico
+- **v3.0.1:** resposta no chat enxuta (entregáveis em arquivos) e orçamento de capturas na verificação visual.
 - **v3.0:**
   - description reescrita para acionar a skill (até 200 caracteres, compatível com o claude.ai);
   - integração com o brainstorming e a spec do Superpowers;

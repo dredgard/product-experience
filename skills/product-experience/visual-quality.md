@@ -85,8 +85,18 @@ Contraste AA; foco visível em todos os interativos; ordem de tabulação lógic
 - [ ] Uma ação primária por tela
 ```
 
-## 9. QA visual após a implementação
+## 9. Verificação visual (orçamento de capturas)
+Cada screenshot analisado custa tokens. Capture só o que vai servir de evidência:
+
+| Fase | Capturas por tela |
+|---|---|
+| Mockup | 3: o estado principal em 375, 768 e 1280 |
+| QA após a implementação | as 3 acima + 1 por estado crítico (vazio, erro), só em 375 |
+
+Os outros estados são conferidos no código/HTML (o elemento existe e tem o texto certo), sem captura. Recapture uma tela só depois de corrigir um defeito que apareceu nela.
+
+QA após a implementação:
 1. Rodar o app e abrir cada tela do inventário.
-2. Tirar screenshots em 375/768/1280 e forçar os estados vazio, carregando e erro.
+2. Fazer as capturas da tabela acima.
 3. Comparar com o mockup aprovado e com os tokens; listar as divergências.
 4. Registrar o resultado no `PROJECT_STATUS.md`. Uma divergência aberta impede marcar a entrega como aprovada.
