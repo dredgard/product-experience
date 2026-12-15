@@ -1,0 +1,43 @@
+# Product Experience
+
+Skill de Product Design e UX/UI para Claude e ChatGPT. Ela transforma assistentes de IA em consultores críticos de produto que:
+
+- entregam interfaces com **qualidade visual intencional**: direção visual, design tokens, estados de tela, responsividade e acessibilidade, em vez de layouts genéricos;
+- mantêm o **estado do projeto verificável** (`PROJECT_STATUS.md`) e não declaram como concluído o que não foi produzido e aprovado;
+- se integram ao **[Superpowers](https://github.com/obra/superpowers)**: as decisões de UX/UI entram na spec e chegam à implementação.
+
+## Instalação
+Veja **[docs/INSTALACAO.md](docs/INSTALACAO.md)**. Resumo para o Claude Code:
+```
+/plugin marketplace add dredgard/product-experience
+/plugin install product-experience@product-experience
+```
+Para claude.ai e ChatGPT, use o arquivo `product-experience.zip` da página Releases.
+
+## Estrutura
+```
+skills/product-experience/
+  SKILL.md                     regras principais
+  visual-quality.md            direção visual, tokens, estados, responsivo, anti-padrões, modelo da seção UX/UI
+  project-status-template.md   modelo de PROJECT_STATUS.md
+.claude-plugin/                manifesto de plugin e marketplace do Claude Code
+scripts/                       geração do ZIP e instalação manual
+tests/regression-tests.md      cenários para validar a skill
+docs/INSTALACAO.md             manual de instalação
+```
+
+## Publicar uma nova versão
+1. Atualize a versão em `.claude-plugin/plugin.json` e `.claude-plugin/marketplace.json`.
+2. Crie e envie uma tag: `git tag v3.0.1 && git push --tags`.
+3. O GitHub Actions gera o `product-experience.zip` e o anexa ao Release.
+
+## Histórico
+- **v3.0:**
+  - description reescrita para acionar a skill (até 200 caracteres, compatível com o claude.ai);
+  - integração com o brainstorming e a spec do Superpowers;
+  - referência de qualidade visual e QA visual;
+  - empacotamento como plugin.
+- **v2.0:** versão original.
+
+## Licença
+[MIT](LICENSE)

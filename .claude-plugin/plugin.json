@@ -1,0 +1,12 @@
+{
+  "name": "product-experience",
+  "description": "Product Design e UX/UI com qualidade visual intencional, controle de estado do projeto e handoff para o Superpowers.",
+  "version": "3.0.0",
+  "author": {
+    "name": "dredgard"
+  },
+  "homepage": "https://github.com/dredgard/product-experience",
+  "repository": "https://github.com/dredgard/product-experience",
+  "license": "MIT",
+  "keywords": ["ux", "ui", "product-design", "prd", "superpowers"]
+}

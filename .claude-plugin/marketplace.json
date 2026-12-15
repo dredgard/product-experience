@@ -1,0 +1,15 @@
+{
+  "name": "product-experience",
+  "description": "Marketplace da skill Product Experience",
+  "owner": {
+    "name": "dredgard"
+  },
+  "plugins": [
+    {
+      "name": "product-experience",
+      "description": "Product Design e UX/UI com qualidade visual intencional, controle de estado do projeto e handoff para o Superpowers.",
+      "version": "3.0.0",
+      "source": "./"
+    }
+  ]
+}
