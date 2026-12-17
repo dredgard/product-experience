@@ -73,7 +73,7 @@ Faça isso **uma vez por conta**. A skill passa a valer em todos os dispositivos
 
 Faça isso **uma vez por conta**. Você tem duas opções; use a A se ela estiver disponível no seu plano.
 
-### Opção A: plugin (planos com a área Plugins)
+### Opção A: plugin (testado no plano Plus, em dez/2026)
 1. Baixe `product-experience-plugin.zip` na página **Releases**. **Atenção:** é o arquivo com `-plugin` no nome. O `product-experience.zip` é recusado pelo ChatGPT.
 2. No ChatGPT, abra **Plugins** na barra lateral e clique em **Adicionar** (canto superior direito).
 3. Na janela **Novo plugin**, clique em **Escolher arquivo**, selecione o ZIP e depois **Adicionar plugin**.
