@@ -12,7 +12,7 @@ Veja **[docs/INSTALACAO.md](docs/INSTALACAO.md)**. Resumo para o Claude Code:
 /plugin marketplace add dredgard/product-experience
 /plugin install product-experience@product-experience
 ```
-Para claude.ai e ChatGPT, use o arquivo `product-experience.zip` da página Releases.
+Na página Releases: `product-experience.zip` para o claude.ai e `product-experience-plugin.zip` para o ChatGPT.
 
 ## Estrutura
 ```

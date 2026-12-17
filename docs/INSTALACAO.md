@@ -6,7 +6,7 @@ A skill funciona em quatro ambientes. Cada um é instalado de um jeito diferente
 |---|---|---|---|
 | **Claude Code** (terminal, extensão VS Code/JetBrains, aba Code do app desktop) | Plugin via GitHub | Por máquina: repita em cada computador | Sim |
 | **claude.ai** (web, app desktop, celular) | Upload do ZIP | Por conta: vale em todos os dispositivos | Não |
-| **ChatGPT** (web, app desktop) | Upload de skill **ou** Projeto | Por conta: vale em todos os dispositivos | Não |
+| **ChatGPT** (web, app desktop) | Plugin (ZIP `-plugin`) **ou** Projeto | Por conta: vale em todos os dispositivos | Não |
 | **Codex CLI** (opcional) | Cópia da pasta | Por máquina | Não |
 
 > Repositório: https://github.com/dredgard/product-experience. Se estiver usando um fork, troque `dredgard` pelo seu usuário nos comandos.
@@ -73,12 +73,13 @@ Faça isso **uma vez por conta**. A skill passa a valer em todos os dispositivos
 
 Faça isso **uma vez por conta**. Você tem duas opções; use a A se ela estiver disponível no seu plano.
 
-### Opção A: upload de skill (quando disponível no seu plano)
-1. Baixe ou gere `product-experience.zip`, da mesma forma que no item 2.
-2. No ChatGPT, procure a área de **Skills** (em algumas versões, dentro de **Plugins → Skills**) e escolha **Upload from your computer**.
-3. Envie o ZIP. Se o upload for recusado, confira se o `SKILL.md` começa com `name` e `description`.
+### Opção A: plugin (planos com a área Plugins)
+1. Baixe `product-experience-plugin.zip` na página **Releases**. **Atenção:** é o arquivo com `-plugin` no nome. O `product-experience.zip` é recusado pelo ChatGPT.
+2. No ChatGPT, abra **Plugins** na barra lateral e clique em **Adicionar** (canto superior direito).
+3. Na janela **Novo plugin**, clique em **Escolher arquivo**, selecione o ZIP e depois **Adicionar plugin**.
+4. Para atualizar, remova o plugin antigo e envie o ZIP novo.
 
-A disponibilidade e o caminho no menu variam conforme o plano e a versão da interface. Se você não encontrar a opção, use a Opção B.
+Se a área **Plugins** não aparecer no seu plano, use a Opção B.
 
 ### Opção B: Projeto (funciona em qualquer plano com Projetos)
 1. Crie um Projeto chamado **Product Experience**.

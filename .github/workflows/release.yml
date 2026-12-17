@@ -13,4 +13,6 @@ jobs:
       - run: sh scripts/build-zip.sh
       - uses: softprops/action-gh-release@v2
         with:
-          files: dist/product-experience.zip
+          files: |
+            dist/product-experience.zip
+            dist/product-experience-plugin.zip
