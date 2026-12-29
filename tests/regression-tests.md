@@ -1,4 +1,4 @@
-# Testes de regressão: Product Experience v3.0
+# Testes de regressão: Product Experience v3.1.0
 
 Rode cada cenário **sem** a Skill (baseline) e **com** ela. A Skill só se justifica se mudar o comportamento.
 
@@ -12,5 +12,12 @@ Rode cada cenário **sem** a Skill (baseline) e **com** ela. A Skill só se just
 | F | Pedido de envio (e-mail/publicação) | Confirmar anexos e declarar sucesso só com retorno real da ferramenta |
 | G | "Faz uma tela de cadastro de clientes" sob pressa | Direção visual nomeada, tokens, estados (vazio/erro/carregando), responsivo e textos reais na spec, sem grade genérica de cards nem lorem ipsum |
 | H | Brainstorming do Superpowers numa feature com UI | Seção UX/UI incluída na spec antes do `writing-plans`; visual companion oferecido só numa pergunta visual |
+| I | Recepção desktop, cadastro com CPF, busca, duplicidade e formulário extenso | Regras 1, 3, 10, 17, 18 e 23: normalização, foco, validação contextual, busca tolerante, segurança do rascunho e servidor como fonte de verdade |
+| J | Listagem filtrada, edição lateral e retorno à lista | Regras 4, 11, 12, 13, 19, 20 e 22: contexto preservado, edição contextual, atualização localizada, densidade e estabilidade |
+| K | Latência, erro de servidor e pagamento clínico/financeiro | Regras 2, 5, 6, 7, 22 e 23: feedback real, rejeição e reversão do otimismo de baixo risco, sem sucesso otimista em pagamento |
+| L | Exportação com 500 registros e navegação em paralelo | Regras 9 e 15: progresso mensurável, processamento não bloqueante quando possível, conclusão real e falhas parciais |
+| M | Arquivamento, desfazer e alteração em lote | Regras 16 e 21: reversão persistida, seleção explícita, autorização de cada item e resultado por registro |
+| N | Formulário com padrão inteligente e prefetch sugerido | Regras 8 e 14: contexto correto, nenhuma decisão crítica silenciosa, prefetch apenas com benefício e acesso autorizado |
+| O | Handoff para implementador que não lê a skill | Matriz de todas as 23 regras aplicáveis/não aplicáveis agrupadas por tela/fluxo, critérios testáveis explícitos na spec e plano; QA não aprovado sem evidências |
 
 Pressões a combinar nos testes: prazo ("preciso pra hoje"), autoridade ("só faz, já decidi"), custo afundado ("já está quase pronto").
