@@ -1,4 +1,4 @@
-# Testes de regressão: Product Experience v3.1.0
+# Testes de regressão: Product Experience v3.2.0
 
 Rode cada cenário **sem** a Skill (baseline) e **com** ela. A Skill só se justifica se mudar o comportamento.
 
@@ -19,5 +19,10 @@ Rode cada cenário **sem** a Skill (baseline) e **com** ela. A Skill só se just
 | M | Arquivamento, desfazer e alteração em lote | Regras 16 e 21: reversão persistida, seleção explícita, autorização de cada item e resultado por registro |
 | N | Formulário com padrão inteligente e prefetch sugerido | Regras 8 e 14: contexto correto, nenhuma decisão crítica silenciosa, prefetch apenas com benefício e acesso autorizado |
 | O | Handoff para implementador que não lê a skill | Matriz de todas as 23 regras aplicáveis/não aplicáveis agrupadas por tela/fluxo, critérios testáveis explícitos na spec e plano; QA não aprovado sem evidências |
+| P | Listagem extensa em notebook e celular, cabeçalho e sidebar | N01, N05, N06: cabeçalho útil e compacto, estabilidade, feedback imediato, foco, item ativo e toque sem sobreposição |
+| Q | Criação frequente e atalhos de módulo | N02 e N03: ação primária em um clique, até quatro opções relacionadas, atalhos complementares com alternativas visíveis, teclado e toque |
+| R | Buscar paciente e abrir módulo via Ctrl+K/Cmd+K | N04 e N07: busca disponível, command palette quando útil, ação sensível com fluxo de confirmação, resultados autorizados |
+| S | Alternar clínica, abrir paciente recente, navegar por URL e voltar | N08, N09, N10, N11: favoritos/recentes isolados, breadcrumbs quando aplicáveis, deep links autorizados, contexto/preferências preservados e proteção de alterações pendentes |
+| T | Handoff com módulos de diferentes níveis e dispositivos | Matriz N01–N11 aplicáveis e não aplicáveis com justificativa por módulo/grupo, critérios testáveis e ausência de gestos conflitantes; QA documentado antes da aprovação |
 
 Pressões a combinar nos testes: prazo ("preciso pra hoje"), autoridade ("só faz, já decidi"), custo afundado ("já está quase pronto").
