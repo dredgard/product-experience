@@ -14,6 +14,7 @@
 | Spec (seção UX/UI) | não iniciado | | |
 | Plano de implementação | não iniciado | | |
 | QA visual (375/768/1280) | não iniciado | | |
+| QA de performance, usabilidade e eficiência (regras aplicáveis) | não iniciado | | |
 
 Status possíveis: não iniciado | em elaboração | produzido | validado | aprovado | bloqueado
 

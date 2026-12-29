@@ -1,6 +1,6 @@
 # Qualidade visual: referência
 
-Leia antes de propor layout, gerar mockup ou escrever a seção UX/UI da spec.
+Leia antes de propor layout, gerar mockup ou escrever a seção UX/UI da spec. Leia também `ux-performance.md`: as decisões de eficiência, estados assíncronos e segurança fazem parte da mesma spec.
 
 ## 1. Escolher uma direção visual (antes de qualquer pixel)
 Defina em uma frase **para quem**, **em que contexto** e **com que sensação**. Depois escolha uma direção e justifique-a:
@@ -40,9 +40,10 @@ Uma cor primária forte + neutros bem escalonados rende mais que uma paleta com 
 |---|---|
 | Vazio (primeiro uso) | Explicação curta + ação primária para começar |
 | Vazio (filtro sem resultado) | O que foi buscado + como limpar ou ajustar |
-| Carregando | Skeleton com o formato do conteúdo; spinner só para ações curtas |
+| Carregando | Skeleton no carregamento inicial; feedback contextual nas atualizações, preservando conteúdo útil; indicador indeterminado com texto quando não houver progresso mensurável |
 | Erro | O que aconteceu, em linguagem humana, + como resolver + "tentar novamente" |
-| Sucesso | Feedback discreto (toast/inline) e o próximo passo provável |
+| Sucesso | Feedback discreto (toast/inline), próximo passo provável e confirmação real para ações sensíveis |
+| Pendente / sincronização | Mostrar alteração pendente, falha de sincronização ou dado desatualizado quando relevante; não confundir com sucesso |
 | Sem permissão / offline | Motivo + a quem recorrer / o que ainda funciona |
 | Conteúdo extremo | Textos longos, 0 itens, 1 item, 1.000 itens |
 
@@ -51,6 +52,8 @@ Breakpoints de referência: **375** (mobile), **768** (tablet), **1280** (deskto
 
 ## 6. Acessibilidade mínima
 Contraste AA; foco visível em todos os interativos; ordem de tabulação lógica; rótulos em todos os campos; nunca usar só a cor para transmitir estado; textos alternativos; navegação completa pelo teclado.
+
+Priorize a densidade útil desktop-first em telas operacionais, sem ocultar ações recorrentes. Respeite teclado, toque, foco, estabilidade visual e movimento reduzido; não dependa exclusivamente de hover.
 
 ## 7. Anti-padrões de "interface genérica de IA"
 - Gradiente roxo/azul sem relação com a marca
@@ -77,6 +80,10 @@ Contraste AA; foco visível em todos os interativos; ordem de tabulação lógic
 <o que muda em 375 / 768 / 1280>
 ### Textos da interface
 <títulos, rótulos, mensagens de erro/vazio reais>
+### Performance, usabilidade e eficiência operacional
+| Tela/fluxo | Regras aplicáveis (IDs 1 a 23) | Comportamento previsto | Critério de aceite testável | Dependências | Regras não aplicáveis + motivo |
+|---|---|---|---|---|---|
+<agrupe telas equivalentes; compare custo de interação nos fluxos frequentes; defina condições representativas de teste, riscos e exceções>
 ### Critérios visuais de aceite
 - [ ] Apenas tokens da spec são usados (sem valores avulsos)
 - [ ] Todos os estados da tabela de inventário renderizados
@@ -99,4 +106,5 @@ QA após a implementação:
 1. Rodar o app e abrir cada tela do inventário.
 2. Fazer as capturas da tabela acima.
 3. Comparar com o mockup aprovado e com os tokens; listar as divergências.
-4. Registrar o resultado no `PROJECT_STATUS.md`. Uma divergência aberta impede marcar a entrega como aprovada.
+4. Executar os testes de comportamento e eficiência definidos na spec (validação, foco, feedback, recuperação, estados assíncronos, uso do teclado, preservação de contexto, concorrência e segurança quando aplicáveis). Screenshots não substituem testes funcionais.
+5. Registrar o resultado no `PROJECT_STATUS.md`. Uma divergência ou falha de aceite aberta impede marcar a entrega como aprovada.
