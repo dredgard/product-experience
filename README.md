@@ -20,6 +20,7 @@ skills/product-experience/
   SKILL.md                     regras principais
   visual-quality.md            direção visual, tokens, estados, responsivo, anti-padrões, modelo da seção UX/UI
   ux-performance.md            23 regras de performance, usabilidade e eficiência operacional
+  navigation-patterns.md       11 padrões de navegação e interação profissional
   project-status-template.md   modelo de PROJECT_STATUS.md
 .claude-plugin/                manifesto de plugin e marketplace do Claude Code
 scripts/                       geração do ZIP e instalação manual
@@ -29,10 +30,11 @@ docs/INSTALACAO.md             manual de instalação
 
 ## Publicar uma nova versão
 1. Atualize a versão em `.claude-plugin/plugin.json` e `.claude-plugin/marketplace.json`.
-2. Crie e envie uma tag: `git tag v3.1.0 && git push origin v3.1.0`.
+2. Crie e envie uma tag: `git tag v3.2.0 && git push origin v3.2.0`.
 3. O GitHub Actions gera o `product-experience.zip` e o anexa ao Release.
 
 ## Histórico
+- **v3.2.0:** arquitetura de navegação profissional com 11 padrões N01–N11, matriz por módulo, atalhos, command palette, preservação de contexto, acessibilidade, deep linking e QA de navegação. Mantém as 23 regras da v3.1.0.
 - **v3.1.0:** 23 regras de performance, usabilidade e eficiência operacional; desktop-first responsivo, matriz de aplicabilidade, critérios de aceite, integração ao Superpowers, QA comportamental e testes de regressão.
 - **v3.0.1:** resposta no chat enxuta (entregáveis em arquivos) e orçamento de capturas na verificação visual.
 - **v3.0:**
