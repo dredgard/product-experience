@@ -1,11 +1,11 @@
 # Instrução permanente: performance, usabilidade e eficiência operacional
 
-**Aplicação:** Product Experience, Boards, OdontoBoard e demais sistemas de uso profissional.  
-**Referência:** Product Experience v3.1.0
+**Aplicação:** sistemas web/desktop, aplicativos móveis, sites, landing pages, e-commerce e demais produtos digitais.  
+**Referência:** Product Experience v3.4.0
 
 ## Índice
 - [Diretriz geral](#1-diretriz-geral)
-- [23 regras de UX e critérios de aceite](#2-regras-obrigatórias-de-ux)
+- [23 regras de UX e critérios de aceite](#2-repertório-de-regras-de-ux)
 - [Diretrizes transversais](#3-diretrizes-transversais)
 - [Aplicação no fluxo Product Experience](#4-aplicação-no-fluxo-product-experience)
 - [Prioridades](#5-prioridades-de-aplicação)
@@ -14,7 +14,7 @@
 
 ## 1. Diretriz geral
 
-A partir de agora, em todo sistema que você construir, alterar ou revisar para mim, aplique as 23 regras deste documento sempre que fizerem sentido para a tela ou fluxo em questão.
+Avalie as 23 regras como repertório de soluções em qualquer produto digital. Adote as que favoreçam a tarefa e o contexto; preserve os princípios universais de clareza, acessibilidade, integridade e feedback verdadeiro. Não force componentes nem fluxos que não tragam benefício.
 
 Considere três pilares complementares:
 
@@ -22,31 +22,31 @@ Considere três pilares complementares:
 - **Performance percebida:** quanto tempo o usuário sente que a operação demorou.
 - **Eficiência operacional:** quanto tempo e esforço o usuário precisa empregar para alcançar seu objetivo.
 
-Meus sistemas são predominantemente utilizados em computadores por profissionais que realizam operações repetitivas ao longo do dia. Adote uma abordagem **desktop-first, responsiva e orientada à produtividade**, sem prejudicar a utilização em notebooks, tablets e celulares.
+Escolha a abordagem pelo público, dispositivos, frequência, objetivos e ambiente: mobile-first, desktop-first, responsiva ou adaptativa conforme evidências. Sistemas operacionais densos, aplicativos móveis, sites editoriais e landing pages têm necessidades distintas.
 
-A interface deve ser rápida, clara, compacta, previsível e confortável. Priorize a redução de cliques, digitações, rolagens, deslocamentos do mouse e mudanças de contexto. Não confunda simplicidade estética com eficiência operacional: esconder uma ação frequentemente utilizada pode deixar uma tela visualmente mais limpa, mas piorar seu uso.
+A interface deve ser rápida, clara, previsível e confortável. Em fluxos operacionais, priorize a redução de cliques, digitações, rolagens, deslocamentos do mouse e mudanças de contexto; em experiências de conteúdo, descoberta e conversão, use espaço, hierarquia e narrativa conforme o propósito. Não confunda simplicidade estética com eficiência operacional: esconder uma ação frequentemente utilizada pode deixar uma tela visualmente mais limpa, mas piorar seu uso.
 
 Nenhuma regra substitui a integridade dos dados, a segurança, a acessibilidade ou a necessidade de performance real.
 
-## 2. Regras obrigatórias de UX
+## 2. Repertório de regras de UX
 
 ### Regra 1. Lei de Postel na entrada de dados
 
 Aceite variações naturais na maneira como o usuário digita informações e normalize os dados para o formato do sistema.
 
-- Aceite CPF, CEP, telefone, datas e valores mesmo quando digitados sem máscara, com espaços ou com símbolos usuais.
+- Aceite identificadores, códigos postais, telefone, datas e valores quando digitados em formatos locais válidos, sem máscara, com espaços ou símbolos usuais (ex.: CPF e CEP no Brasil).
 - Permita colar conteúdos e editar partes do campo sem prejudicar o posicionamento do cursor.
 - Formate durante a digitação quando isso facilitar o preenchimento; normalize e valide antes de persistir.
-- Não interprete silenciosamente datas, valores monetários ou dados clínicos ambíguos. Solicite confirmação ou indique explicitamente o formato esperado.
+- Não interprete silenciosamente datas, valores monetários ou dados sensíveis ambíguos. Solicite confirmação ou indique explicitamente o formato esperado.
 - Valide também no servidor. Aceitar formatos diferentes não significa aceitar valores inválidos.
 
-**Critério de aceite:** um CPF válido digitado somente com números ou com pontuação resulta no mesmo valor normalizado, sem travar a digitação.
+**Critério de aceite:** um identificador válido digitado somente com números ou com pontuação prevista no formato local resulta no mesmo valor normalizado, sem travar a digitação.
 
 ### Regra 2. Progresso visível e feedback contextual
 
 Em esperas superiores a aproximadamente 1 segundo, mostre o que o sistema está fazendo por meio de mensagens ou estágios reais.
 
-- Utilize mensagens específicas, como "Buscando pacientes...", "Gerando PDF..." ou "Enviando...".
+- Utilize mensagens específicas, como "Buscando resultados...", "Gerando PDF..." ou "Enviando...".
 - Evite spinner genérico sem contexto em operações prolongadas.
 - Quando não for possível medir o avanço, use um indicador indeterminado acompanhado de uma descrição verdadeira.
 - Evite indicadores que aparecem e desaparecem em uma fração de segundo, causando piscadas.
@@ -72,7 +72,7 @@ Priorize as ações, informações e campos mais relevantes para a atividade atu
 
 - Não esconda ações recorrentes apenas para reduzir a quantidade de elementos visíveis.
 - Evite destacar todas as opções com a mesma hierarquia.
-- Mantenha informações clínicas, financeiras e operacionais relevantes acessíveis no momento da decisão.
+- Mantenha informações relevantes, inclusive financeiras e operacionais relevantes acessíveis no momento da decisão.
 - Use a frequência e a importância da ação para definir sua visibilidade.
 
 **Critério de aceite:** a ação principal está diretamente acessível e ações secundárias permanecem localizáveis, sem navegação desnecessária.
@@ -96,7 +96,7 @@ Em operações reversíveis e de baixo risco, apresente imediatamente o resultad
 - Diferencie, quando relevante, uma alteração pendente de uma alteração confirmada pelo servidor.
 - Em caso de falha, reverta o estado de forma consistente e informe claramente o que não foi salvo.
 - Trate alterações concorrentes e evite sobrescrever silenciosamente dados mais recentes.
-- Não utilize confirmação otimista para pagamentos, exclusões irreversíveis, envios a pacientes, registros clínicos definitivos ou outras operações sensíveis.
+- Não utilize confirmação otimista para pagamentos, exclusões irreversíveis, envios a destinatários, registros sensíveis definitivos ou outras operações sensíveis.
 
 **Critério de aceite:** ao simular uma falha do servidor, a alteração otimista é revertida sem perda indevida de outras alterações, e o usuário recebe uma mensagem clara.
 
@@ -116,10 +116,10 @@ Tenha como alvo uma resposta visual perceptível em até 100 ms após uma intera
 
 Preencha ou pré-selecione valores plausíveis e úteis para reduzir trabalho repetitivo.
 
-- Exemplos: data de hoje, profissional logado, última opção válida utilizada ou configuração padrão da clínica.
-- A escolha deve respeitar o contexto, a clínica, o perfil de acesso e a operação atual.
+- Exemplos: data de hoje, usuário logado, última opção válida utilizada ou configuração padrão da organização.
+- A escolha deve respeitar o contexto, a organização, o perfil de acesso e a operação atual.
 - Facilite a alteração do valor sugerido.
-- Não transplante automaticamente informações clínicas entre pacientes.
+- Não transplante automaticamente informações sensíveis entre registros de pessoas.
 - Não pré-selecione escolhas de risco, custo, compromisso ou consequências relevantes sem torná-las explícitas ao usuário.
 
 **Critério de aceite:** um formulário recorrente abre com valores padrão adequados e editáveis, sem herdar dados sensíveis de outro contexto.
@@ -146,7 +146,7 @@ As operações frequentes devem poder ser realizadas eficientemente em computado
 - Ofereça atalhos descobríveis para operações frequentes. Evite conflitos com atalhos do navegador, sistema operacional e digitação em campos.
 - Ao fechar modais, menus ou painéis, devolva o foco ao elemento de origem quando apropriado.
 
-**Exemplo de aplicação:** cadastrar um paciente utilizando o teclado na maior parte do fluxo.
+**Exemplo de aplicação:** cadastrar um cliente utilizando o teclado na maior parte do fluxo.
 
 **Critério de aceite:** executar o fluxo principal somente com o teclado, sem perder o foco ou ficar preso em um componente.
 
@@ -157,10 +157,10 @@ Preserve o contexto de trabalho sempre que o usuário navegar entre telas e reto
 - Mantenha buscas, filtros, ordenação, paginação, abas, visualização e posição de rolagem quando aplicável.
 - Preserve preferências de interface de forma compatível com a sessão e o perfil.
 - Atualize dados que mudaram sem apagar desnecessariamente o estado de navegação.
-- Não misture contextos entre clínicas, usuários ou pacientes.
+- Não misture contextos entre organizações, usuários ou registros de pessoas.
 - Permita limpar filtros e restaurar a visualização padrão.
 
-**Exemplo de aplicação:** retornar da ficha de um paciente à listagem exatamente no ponto em que o usuário estava trabalhando, respeitando a atualização dos registros.
+**Exemplo de aplicação:** retornar da ficha de um registro à listagem exatamente no ponto em que o usuário estava trabalhando, respeitando a atualização dos registros.
 
 **Critério de aceite:** navegar para uma ficha e retornar sem perder os filtros e a posição previamente selecionados.
 
@@ -185,7 +185,7 @@ Ao modificar um dado, atualize somente os componentes afetados, incluindo os dad
 - Preserve foco, rolagem, filtros e estado dos demais componentes.
 - Mantenha consistência entre informações relacionadas e não esconda dados potencialmente desatualizados.
 
-**Exemplo de aplicação:** ao confirmar um pagamento, atualizar o saldo e o status financeiro do paciente sem reconstruir toda a ficha.
+**Exemplo de aplicação:** ao confirmar um pagamento, atualizar o saldo e o status financeiro do pedido sem reconstruir toda a ficha.
 
 **Critério de aceite:** a alteração é refletida nos componentes dependentes sem recarregamento integral nem perda do contexto de navegação.
 
@@ -220,7 +220,7 @@ Para ações reversíveis e de baixo risco, prefira a possibilidade de desfazer 
 
 - Exiba uma confirmação contextual e opção de desfazer durante um intervalo apropriado, quando houver reversão efetiva.
 - Garanta que a reversão alcance também o estado persistido e trate possíveis conflitos.
-- Reserve caixas de confirmação para ações irreversíveis ou com consequências clínicas, financeiras, de privacidade ou de segurança.
+- Reserve caixas de confirmação para ações irreversíveis ou com consequências relevantes, financeiras, de privacidade ou de segurança.
 - Não prometa desfazer uma ação que já produziu efeitos externos não reversíveis.
 
 **Exemplo de aplicação:** arquivar um lembrete e oferecer a opção "Desfazer".
@@ -250,20 +250,20 @@ Proteja formulários extensos e atividades em andamento contra perda acidental d
 - Utilize rascunhos, salvamento automático ou aviso de alterações não salvas conforme o risco e a natureza da operação.
 - Diferencie claramente rascunho, salvamento em andamento, registro confirmado e falha de sincronização.
 - Permita recuperar trabalho quando houver mecanismo seguro de recuperação.
-- Impeça que salvamentos automáticos produzam efeitos financeiros ou clínicos definitivos, salvo se o fluxo explicitamente exigir e autorizar isso.
+- Impeça que salvamentos automáticos produzam efeitos financeiros ou outros efeitos sensíveis definitivos, salvo se o fluxo explicitamente exigir e autorizar isso.
 - Não armazene indiscriminadamente informações sensíveis em armazenamento local do navegador.
-- Considere sessões expiradas, múltiplas abas, alterações concorrentes e isolamento entre clínicas.
+- Considere sessões expiradas, múltiplas abas, alterações concorrentes e isolamento entre organizações.
 
 **Critério de aceite:** simular uma falha de conexão ou saída acidental em um formulário extenso e verificar a recuperação segura do rascunho ou o aviso preventivo apropriado.
 
-### Regra 19. Aproveitamento inteligente da tela (Desktop-first)
+### Regra 19. Aproveitamento inteligente da tela (Responsive / Adaptive)
 
 Utilize o espaço disponível de maneira eficiente, mantendo adaptação a diferentes dispositivos.
 
-- Prefira tabelas compactas, formulários em múltiplas colunas e agrupamentos coerentes no desktop.
+- Em sistemas operacionais desktop, considere tabelas compactas, formulários em múltiplas colunas e agrupamentos coerentes; em mobile, priorize alvos de toque, leitura e alcance; em sites/landing pages, ajuste ritmo, respiro e composição à narrativa.
 - Mantenha ações frequentes próximas dos dados a que se referem.
 - Utilize cabeçalhos fixos quando úteis em tabelas extensas e menus laterais retráteis quando necessário.
-- Evite cards gigantes, espaços em branco excessivos, margens desproporcionais e rolagem vertical injustificada.
+- Evite desperdício de espaço e rolagem injustificada em tarefas recorrentes; espaço em branco, cards amplos e rolagem narrativa são válidos quando servem à hierarquia, à leitura ou à conversão.
 - Preserve legibilidade, contraste, áreas clicáveis adequadas e hierarquia visual.
 - Em telas pequenas, adapte a organização sem simplesmente reduzir proporcionalmente a versão desktop.
 - Evite depender exclusivamente de hover: também disponibilize ações por teclado e toque.
@@ -314,8 +314,8 @@ Evite mudanças inesperadas de posição, tamanho ou estado de elementos durante
 Sempre que possível, impeça que um erro aconteça em vez de somente informar que aconteceu.
 
 - Identifique duplicidades e incompatibilidades antes de confirmar a operação, quando verificáveis.
-- Exiba contexto suficiente para confirmar a identidade do paciente, clínica, registro ou destinatário correto.
-- Mostre valores e consequências relevantes antes de confirmar ações financeiras, clínicas ou irreversíveis.
+- Exiba contexto suficiente para confirmar a identidade da pessoa, organização, registro ou destinatário correto.
+- Mostre valores e consequências relevantes antes de confirmar ações financeiras, sensíveis ou irreversíveis.
 - Explique por que uma ação está indisponível e indique como prosseguir.
 - Trate conflitos de edição simultânea sem sobrescrever dados silenciosamente.
 - Proteja contra operações duplicadas também no servidor, utilizando idempotência, restrições e mecanismos transacionais quando necessários.
@@ -348,7 +348,7 @@ Todas as regras devem respeitar princípios de acessibilidade. Sempre que aplic�
 
 - Diferencie estados vazios, carregamento, ausência de resultados, erro, perda de conexão, falta de permissão, dados desatualizados e sucesso confirmado.
 - Sempre ofereça uma maneira clara de tentar novamente ou recuperar a operação, quando possível e seguro.
-- Não permita que cache, prefetch, rascunhos ou estados otimistas exponham dados de outras clínicas, usuários ou pacientes.
+- Não permita que cache, prefetch, rascunhos ou estados otimistas exponham dados de outras organizações, usuários ou registros de pessoas.
 - Priorize privacidade, isolamento de dados, integridade dos registros e confirmação real de operações sensíveis.
 
 ## 4. Aplicação no fluxo Product Experience
@@ -358,7 +358,7 @@ Todas as regras devem respeitar princípios de acessibilidade. Sempre que aplic�
 - Identifique os principais usuários, dispositivos de utilização e operações de alta frequência.
 - Descreva objetivos de performance real, performance percebida e eficiência operacional adequados ao projeto.
 - Identifique fluxos críticos, riscos e limitações que impeçam determinados padrões de UX.
-- Priorize inicialmente a redução de esforço nos fluxos realizados diariamente.
+- Priorize os fluxos de maior impacto e risco; se houver operações diárias, reduza seu custo de interação.
 
 ### Etapa de UX/UI
 
@@ -372,7 +372,7 @@ Para cada tela ou fluxo relevante:
 4. Indique, em uma linha, por que cada regra não aplicável foi dispensada. Agrupe telas equivalentes quando compartilharem o mesmo padrão, evitando documentação redundante.
 5. Avalie a eficiência do fluxo em quantidade de cliques, digitações, mudanças de contexto, rolagens e tempo de execução, sobretudo nas operações frequentes.
 
-Teste o layout em desktop e considere sua adaptação aos demais dispositivos. Não transforme a avaliação em burocracia sem benefício prático.
+Teste nos dispositivos e modalidades de entrada prioritários e nas variações suportadas. Não transforme a avaliação em burocracia sem benefício prático.
 
 ### Etapa de especificação técnica
 
@@ -411,7 +411,7 @@ Na revisão de telas existentes, identifique violações, informe seus impactos 
 
 ## 5. Prioridades de aplicação
 
-A prioridade abaixo é uma referência para os Boards e o OdontoBoard. A criticidade de uma regra depende do fluxo, da frequência de uso e dos riscos envolvidos.
+A prioridade abaixo é ilustrativa para um sistema operacional de alta frequência, não um ranking universal. Reavalie conforme objetivos, dispositivos, frequência, riscos e necessidades do público; em landing pages, por exemplo, carregamento, estabilidade, acessibilidade e clareza do CTA podem ter prioridade.
 
 | Regras | Prioridade |
 | --- | --- |
@@ -443,7 +443,7 @@ Antes de considerar uma tela ou fluxo concluído, avalie não apenas se a funcio
 
 Para operações de alta frequência, compare alternativas considerando cliques, digitações, mudanças de contexto, necessidade de rolagem, deslocamentos do mouse e tempo de execução.
 
-Considere que o sistema será utilizado diariamente por profissionais durante várias horas. Pequenas ineficiências, quando repetidas centenas de vezes, tornam-se grandes problemas operacionais.
+Em tarefas repetidas, pequenas ineficiências acumulam impacto; em experiências ocasionais, compreensão, confiança e facilidade de descoberta podem ser mais importantes do que a contagem de cliques.
 
 Atue com postura consultiva. Questione decisões que prejudiquem a produtividade, apresente alternativas melhores quando houver justificativa e não execute mudanças de interface meramente por tendência estética.
 

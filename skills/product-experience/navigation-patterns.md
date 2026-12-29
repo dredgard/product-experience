@@ -1,10 +1,10 @@
 # Arquitetura de navegação e padrões de interação profissional
 
-Introduzido na Product Experience v3.2.0, atualizado na v3.3.0 com N12. Complementa `visual-quality.md` e as 23 regras de `ux-performance.md`; não substitui nem duplica seus critérios.
+Introduzido na Product Experience v3.2.0, atualizado na v3.3.0 com N12 e generalizado na v3.4.0. Complementa `visual-quality.md` e as 23 regras de `ux-performance.md`; não substitui nem duplica seus critérios.
 
 ## Diretriz
 
-Projete a navegação como parte de um produto profissional, não como template genérico. Priorize uso diário desktop-first, densidade útil, previsibilidade e acesso rápido, com adaptação real a tablet e celular. Utilize os padrões abaixo quando houver benefício para o módulo, sem introduzir componentes desnecessários. Preserve a identidade visual e os padrões existentes do projeto; não imponha redesenho global sem escopo aprovado.
+Projete a navegação conforme propósito, público, dispositivo e modalidade de entrada. Sistemas complexos podem usar sidebar e atalhos; apps móveis podem usar navegação inferior e gestos nativos; sites e landing pages podem usar cabeçalho, âncoras e navegação simples. Avalie os doze padrões como repertório, adote os que trazem benefício, sem introduzir componentes desnecessários. Preserve a identidade visual e os padrões existentes do projeto; não imponha redesenho global sem escopo aprovado.
 
 ## Índice
 
@@ -62,7 +62,7 @@ Em sistemas com múltiplos módulos e busca global útil, mantenha a entrada vis
 - Diferencie busca global de busca contextual da tabela ou ficha.
 - Não capture atalhos incompatíveis com controles em edição ou com outros fluxos; ofereça acesso visível alternativo.
 - No celular, considere busca inferior quando o uso com uma mão justificar, mas não obrigue a posição. Não conflite com teclado virtual, áreas seguras, navegação ou rolagem.
-- A busca deve respeitar escopo da clínica/organização, perfil, autorização e minimização de dados. Siga a regra 17 de `ux-performance.md` para tolerância a digitação e respostas assíncronas.
+- A busca deve respeitar escopo da organização/conta, perfil, autorização e minimização de dados. Siga a regra 17 de `ux-performance.md` para tolerância a digitação e respostas assíncronas.
 
 **Aceite:** localizar a busca a partir de qualquer módulo relevante por um caminho visível e pelo atalho quando adotado, sem interferir em preenchimento ou expor resultados não autorizados.
 
@@ -72,7 +72,7 @@ Em produtos desktop com vários módulos, use uma barra lateral que possa ser re
 
 - Mantenha item ativo evidente, grupos compreensíveis, ícones consistentes e rótulos acessíveis. No modo compacto, use tooltips também acessíveis por foco.
 - Não expanda a sidebar automaticamente no hover nem provoque deslocamento inesperado de tabelas. A mudança de largura acionada explicitamente pelo usuário é permitida e deve ser estável.
-- Em telas menores, utilize drawer acionável ou outra navegação adequada ao contexto. Não imponha uma barra flutuante decorativa em formato de pílula.
+- Em telas menores, utilize drawer acionável ou outra navegação adequada ao contexto. Uma barra inferior ou flutuante pode ser adequada quando facilita navegação sem obstrução, desperdício de espaço ou prejuízo à acessibilidade.
 - Preserve a preferência individual quando apropriado (N11).
 
 **Aceite:** alternar entre estados expandido e compacto sem perda de contexto, mantendo identificação, foco e acessibilidade; a versão mobile preserva acesso aos módulos.
@@ -94,7 +94,7 @@ Em sistemas com muitos módulos ou tarefas frequentes, avalie uma interface de b
 
 - Permita localizar páginas, registros autorizados e ações rápidas relevantes, distinguindo categorias e indicando contexto.
 - Suporte digitação, setas, Enter, Esc, foco visível, leitor de tela e acesso por toque.
-- Não efetive pagamentos, exclusões, envios a pacientes ou procedimentos clínicos definitivos diretamente por um comando sem o fluxo de confirmação apropriado.
+- Não efetive pagamentos, exclusões, envios a destinatários ou outras ações sensíveis definitivas diretamente por um comando sem o fluxo de confirmação apropriado.
 - Não confunda seleção de um comando com confirmação de ação sensível.
 - Se uma busca simples cumprir o objetivo com menor complexidade, não implemente uma central de comandos apenas pelo efeito estético.
 
@@ -102,19 +102,19 @@ Em sistemas com muitos módulos ou tarefas frequentes, avalie uma interface de b
 
 ## N08. Registros recentes e favoritos
 
-Quando houver consultas recorrentes, ofereça atalhos para registros recentemente consultados (ex.: últimos cinco pacientes) e módulos favoritos.
+Quando houver consultas recorrentes, ofereça atalhos para registros recentemente consultados (ex.: últimos itens consultados) e módulos favoritos.
 
 - Apresente nome/contexto suficiente para identificação segura, sem dados pessoais desnecessários.
-- Separe preferências por usuário e organização/clínica; não compartilhe históricos entre pessoas ou clínicas.
+- Separe preferências por usuário e organização/conta; não compartilhe históricos entre pessoas ou organizações.
 - Filtre novamente as permissões e a existência de um registro ao abrir o atalho. Remova ou sinalize atalhos inválidos.
 - Não reorganize o menu principal automaticamente conforme frequência de uso. Mantenha uma área explícita de favoritos/recente.
 - Ofereça controle sobre remoção de favoritos e, quando pertinente, limpeza do histórico.
 
-**Aceite:** os atalhos reduzem o custo de acesso em consultas repetidas; registros removidos, de outra clínica ou sem autorização não são expostos nem abertos indevidamente.
+**Aceite:** os atalhos reduzem o custo de acesso em consultas repetidas; registros removidos, de outra organização ou sem autorização não são expostos nem abertos indevidamente.
 
 ## N09. Navegação hierárquica (Breadcrumbs)
 
-Em fluxos com múltiplos níveis, mostre um caminho contextual, como Pacientes > Maria da Silva > Plano de tratamento.
+Em fluxos com múltiplos níveis, mostre um caminho contextual, como Catálogo > Eletrônicos > Produto.
 
 - O usuário deve reconhecer a seção ativa e poder retornar ao nível anterior por um caminho claro.
 - Utilize breadcrumbs quando houver hierarquia real; não repita a informação em páginas simples.
@@ -130,7 +130,7 @@ Quando adequado, associe uma rota estável a cada módulo, ficha, aba ou registr
 
 - Permita acesso por URL, abertura em nova aba, atualização da página e navegação Voltar/Avançar do navegador.
 - Recupere estado navegável e aplique filtros/abas quando pertinente, de acordo com a regra 11 de `ux-performance.md`.
-- Não exponha nomes, CPF, dados clínicos, segredos, credenciais ou outros dados sensíveis em URLs. Utilize identificadores não sensíveis e valide acesso no servidor em toda abertura.
+- Não exponha nomes, identificadores pessoais, dados sensíveis, segredos, credenciais ou outros dados sensíveis em URLs. Utilize identificadores não sensíveis e valide acesso no servidor em toda abertura.
 - Resolva links inválidos, registros removidos e falta de permissão com feedback adequado.
 - Preserve alterações pendentes conforme a regra 18; não bloqueie gestos nativos do navegador ou do sistema operacional.
 
@@ -141,11 +141,11 @@ Quando adequado, associe uma rota estável a cada módulo, ficha, aba ou registr
 Quando houver preferências individuais relevantes, preserve sidebar expandida/recolhida, favoritos, densidade, ordenação, visualização e última aba pertinente.
 
 - A regra 11 de `ux-performance.md` é a fonte primária para preservação de contexto; este padrão trata especificamente de preferências de navegação.
-- Persista somente dados apropriados, com escopo por usuário e clínica/organização quando pertinente.
+- Persista somente dados apropriados, com escopo por usuário e organização/conta quando pertinente.
 - Respeite dispositivo, tamanho da tela e estado atual. Não force configuração desktop incompatível em celular.
-- Ofereça uma forma de restaurar os padrões. Nunca preserve uma permissão, seleção crítica ou informação de outro paciente indevidamente.
+- Ofereça uma forma de restaurar os padrões. Nunca preserve uma permissão, seleção crítica ou informação de outra pessoa indevidamente.
 
-**Aceite:** reabrir a sessão mantém preferências legítimas, sem misturar usuários/clínicas, e permite restaurar padrões.
+**Aceite:** reabrir a sessão mantém preferências legítimas, sem misturar usuários/organizações, e permite restaurar padrões.
 
 
 ## N12. Navegação inteligente em submenus (Menu Aim / Safe Triangle)
@@ -164,8 +164,8 @@ Obrigatório quando houver submenus em cascata acionados por hover, como menus d
 
 ## Limites de navegação
 
-- Não crie gestos personalizados de deslizar para trocar abas ou voltar quando conflitarem com tabelas, formulários, seleção, rolagem ou preservação de trabalho. Preserve os gestos nativos do navegador e do sistema.
-- Não utilize navegação flutuante decorativa que desperdice espaço vertical nem sidebar que se expanda inesperadamente e empurre conteúdo.
+- Considere gestos de navegação quando adequados à plataforma, com alternativa explícita acessível; não crie gestos personalizados de deslizar para trocar abas ou voltar quando conflitarem com tabelas, formulários, seleção, rolagem ou preservação de trabalho. Preserve os gestos nativos do navegador e do sistema.
+- Evite navegação flutuante que desperdice espaço ou oculte conteúdo, e sidebar que se expanda inesperadamente. Navegação flutuante funcional é válida quando contextual, acessível e não obstrutiva.
 - Não use animações que atrasem a tarefa ou escondam a localização atual. Mantenha item ativo claro e retorno identificável.
 - Não esconda ações indispensáveis em hover, clique direito ou toque prolongado; ofereça caminhos visíveis e acessíveis.
 - Não reorganize itens do menu principal automaticamente por frequência de uso. Ofereça favoritos separados.
