@@ -1,6 +1,6 @@
 # Qualidade visual: referência
 
-Leia antes de propor layout, gerar mockup ou escrever a seção UX/UI da spec. Leia também `ux-performance.md`: as decisões de eficiência, estados assíncronos e segurança fazem parte da mesma spec.
+Leia antes de propor layout, gerar mockup ou escrever a seção UX/UI da spec. Leia também `ux-performance.md` e `navigation-patterns.md`: as decisões de eficiência, estados assíncronos e segurança fazem parte da mesma spec.
 
 ## 1. Escolher uma direção visual (antes de qualquer pixel)
 Defina em uma frase **para quem**, **em que contexto** e **com que sensação**. Depois escolha uma direção e justifique-a:
@@ -84,6 +84,11 @@ Priorize a densidade útil desktop-first em telas operacionais, sem ocultar aç�
 | Tela/fluxo | Regras aplicáveis (IDs 1 a 23) | Comportamento previsto | Critério de aceite testável | Dependências | Regras não aplicáveis + motivo |
 |---|---|---|---|---|---|
 <agrupe telas equivalentes; compare custo de interação nos fluxos frequentes; defina condições representativas de teste, riscos e exceções>
+### Arquitetura de navegação e padrões de interação
+<arquitetura global, rotas, localização ativa, retorno, sidebar/cabeçalho, busca, atalhos, teclado e adaptação por breakpoint conforme aplicável>
+| Módulo / fluxo | Padrões aplicáveis (N01–N11) | Comportamento desktop/mobile | Critério de aceite testável | Não aplicáveis + motivo |
+|---|---|---|---|---|
+<registros globais uma vez; agrupe módulos equivalentes; referencie regras 7, 11, 17, 18 e 22 de UX quando já contempladas>
 ### Critérios visuais de aceite
 - [ ] Apenas tokens da spec são usados (sem valores avulsos)
 - [ ] Todos os estados da tabela de inventário renderizados
@@ -106,5 +111,5 @@ QA após a implementação:
 1. Rodar o app e abrir cada tela do inventário.
 2. Fazer as capturas da tabela acima.
 3. Comparar com o mockup aprovado e com os tokens; listar as divergências.
-4. Executar os testes de comportamento e eficiência definidos na spec (validação, foco, feedback, recuperação, estados assíncronos, uso do teclado, preservação de contexto, concorrência e segurança quando aplicáveis). Screenshots não substituem testes funcionais.
+4. Executar os testes de comportamento e eficiência definidos na spec (validação, foco, feedback, recuperação, estados assíncronos, uso do teclado, navegação, localização ativa, retorno e links diretos, preservação de contexto, concorrência e segurança quando aplicáveis). Screenshots não substituem testes funcionais.
 5. Registrar o resultado no `PROJECT_STATUS.md`. Uma divergência ou falha de aceite aberta impede marcar a entrega como aprovada.
