@@ -1,6 +1,6 @@
 # Arquitetura de navegação e padrões de interação profissional
 
-Introduzido na Product Experience v3.2.0. Complementa `visual-quality.md` e as 23 regras de `ux-performance.md`; não substitui nem duplica seus critérios.
+Introduzido na Product Experience v3.2.0, atualizado na v3.3.0 com N12. Complementa `visual-quality.md` e as 23 regras de `ux-performance.md`; não substitui nem duplica seus critérios.
 
 ## Diretriz
 
@@ -19,6 +19,7 @@ Projete a navegação como parte de um produto profissional, não como template 
 - N09: Navegação hierárquica
 - N10: Deep Linking e histórico
 - N11: Preferências de navegação persistentes
+- N12: Navegação inteligente em submenus (Menu Aim / Safe Triangle)
 - Limites e integração ao fluxo
 
 ## N01. Cabeçalho compactável (Collapsing Header)
@@ -146,6 +147,21 @@ Quando houver preferências individuais relevantes, preserve sidebar expandida/r
 
 **Aceite:** reabrir a sessão mantém preferências legítimas, sem misturar usuários/clínicas, e permite restaurar padrões.
 
+
+## N12. Navegação inteligente em submenus (Menu Aim / Safe Triangle)
+
+Obrigatório quando houver submenus em cascata acionados por hover, como menus de ações, categorias e submódulos. Não crie menus em cascata apenas para aplicar este padrão.
+
+- Ao abrir o submenu, acompanhe posições recentes do ponteiro e a direção do deslocamento. Forme uma zona de proteção entre a posição de origem do cursor e os cantos da borda de entrada do submenu aberto (direita, esquerda ou outra direção conforme seu posicionamento real).
+- Enquanto o ponteiro seguir uma trajetória em direção ao submenu dentro da zona, preserve o submenu atual mesmo passando sobre outras categorias. Use uma janela curta, de aproximadamente 300 ms como referência, ajustável e limitada; não reinicie indefinidamente o prazo de uma troca pendente.
+- Se o ponteiro sair da zona ou se afastar do submenu, cancele a proteção e ative imediatamente o item sob ele. Se parar sobre outra categoria, finalize a troca dentro do prazo de referência. Não aplique um atraso fixo a todas as trocas.
+- Permita atravessar um pequeno espaço entre menu e submenu sem fechamento acidental. Mantenha dimensões e posição estáveis durante a interação; recalcule a geometria quando houver redimensionamento, rolagem, reposicionamento ou inversão do lado de abertura.
+- Clique ou toque intencional tem prioridade sobre a proteção: abra/navegue imediatamente conforme o tipo de item, cancelando temporizadores pendentes. No toque, não dependa de hover; no teclado, setas, Enter e Esc navegam, abrem/fecham e devolvem o foco de forma previsível, com foco visível. Preserve a semântica acessível do componente.
+- Ações críticas ou destrutivas devem ter caminho visível ou acionado explicitamente por clique/toque, com as confirmações aplicáveis. Hover nunca é o único caminho.
+- Priorize componentes existentes que ofereçam esse comportamento. Evite renderizações desnecessárias a cada evento de movimento do ponteiro; encerre escutas e temporizadores quando o menu fechar/desmontar.
+
+**Aceite:** em menus principais com cascata, o teste E2E movimenta o ponteiro diagonalmente de uma categoria ao submenu, cruzando outras categorias e eventual pequeno espaço, sem troca acidental durante a travessia protegida; ao se dirigir a outra categoria e permanecer nela, a troca ocorre em até aproximadamente 300 ms (limite explicitado na spec). Cubra abertura à direita/esquerda quando aplicável, saída da zona, clique imediato, teclado, toque, foco e reposicionamento. Verifique que nenhuma troca permanece bloqueada indefinidamente e que ações importantes continuam acessíveis.
+
 ## Limites de navegação
 
 - Não crie gestos personalizados de deslizar para trocar abas ou voltar quando conflitarem com tabelas, formulários, seleção, rolagem ou preservação de trabalho. Preserve os gestos nativos do navegador e do sistema.
@@ -159,14 +175,14 @@ Quando houver preferências individuais relevantes, preserve sidebar expandida/r
 ## Aplicação no Product Experience
 
 1. No brainstorming/PRD, identificar módulos, tipos de usuários, dispositivos, frequência de uso, níveis de navegação, rotas e tarefas recorrentes.
-2. Na etapa UX/UI, definir arquitetura de navegação, componentes globais e comportamento por breakpoint. Registrar quais padrões N01–N11 se aplicam a cada módulo e caso específico e justificar em uma linha os não aplicáveis. Agrupar módulos equivalentes e indicar padrões globais uma única vez.
+2. Na etapa UX/UI, definir arquitetura de navegação, componentes globais e comportamento por breakpoint. Registrar quais padrões N01–N12 se aplicam a cada módulo e caso específico e justificar em uma linha os não aplicáveis. Agrupar módulos equivalentes e indicar padrões globais uma única vez.
 3. Na spec, incluir matriz de padrões, comportamento e critérios de aceite verificáveis, além de dependências frontend/backend (rotas, busca, permissões, persistência). Integrar aos critérios das 23 regras sem duplicação.
 4. No plano e implementação, referenciar os critérios de navegação em tarefas correspondentes, reutilizar componentes e deixar explícitas as decisões que não foram aprovadas.
-5. No QA, verificar fluxos entre módulos, foco/teclado/toque, localização ativa, breadcrumbs/retorno quando aplicáveis, links diretos, preservação de estado, isolamento de dados e responsividade. Testar os padrões efetivamente adotados; não declarar sucesso sem evidências.
+5. No QA, verificar fluxos entre módulos, foco/teclado/toque, localização ativa, breadcrumbs/retorno quando aplicáveis, links diretos, preservação de estado, isolamento de dados e responsividade. Nos menus em cascata, testar N12 por trajetórias reais de ponteiro, clique, teclado e toque. Testar os padrões efetivamente adotados; não declarar sucesso sem evidências.
 
 Modelo de matriz:
 
-| Módulo / fluxo | Padrões aplicáveis (N01–N11) | Comportamento desktop/mobile | Critérios de aceite e evidência esperada | Não aplicáveis + motivo |
+| Módulo / fluxo | Padrões aplicáveis (N01–N12) | Comportamento desktop/mobile | Critérios de aceite e evidência esperada | Não aplicáveis + motivo |
 |---|---|---|---|---|
 | <módulo ou grupo de módulos equivalentes> | <IDs> | <comportamento> | <verificação mensurável/observável> | <IDs + justificativa> |
 
