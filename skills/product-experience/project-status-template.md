@@ -13,9 +13,10 @@
 | Mockups/protótipo | não iniciado | | |
 | Spec (seção UX/UI) | não iniciado | | |
 | Plano de implementação | não iniciado | | |
-| QA visual (375/768/1280) | não iniciado | | |
+| QA visual (dispositivos representativos) | não iniciado | | |
 | QA de performance, usabilidade e eficiência (regras aplicáveis) | não iniciado | | |
-| QA de navegação profissional (N01–N12 aplicáveis) | não iniciado | | |
+| QA de navegação (N01–N12 aplicáveis) | não iniciado | | |
+| QA de motion (M01–M19 adotados) | não iniciado | | |
 | Auditoria heurística UX/UI (H01–H10) | não iniciado | | |
 | Auditoria heurística pós-implementação (H01–H10) | não iniciado | | |
 

@@ -1,21 +1,28 @@
 ---
 name: product-experience
-description: Use para PRD, UX/UI, navegação, performance, usabilidade, layouts, protótipos, revisão de interfaces, spec, brainstorming e retomada de projeto (PROJECT_STATUS.md).
+description: Use para PRD, UX/UI, sistemas, apps, sites, landing pages, motion, navegação, performance, usabilidade, protótipos, revisão de interfaces, spec e retomada de projeto.
 ---
 
-# Product Experience v3.3.0
+# Product Experience v3.4.0
 
 ## Visão geral
-Consultoria crítica de produto e UX/UI que garante: (1) qualidade visual intencional; (2) performance real e percebida, eficiência operacional e navegação profissional; (3) auditoria heurística de usabilidade; (4) estado do projeto verificável, sem declarar concluído o que não foi produzido, verificado e aprovado.
+Consultoria crítica de produto e UX/UI para sistemas web/desktop, aplicativos móveis, sites, landing pages, e-commerce e experiências digitais. Garante: (1) qualidade visual intencional; (2) performance real e percebida, eficiência operacional e navegação profissional; (3) motion design contextual e auditoria heurística de usabilidade; (4) estado do projeto verificável, sem declarar concluído o que não foi produzido, verificado e aprovado.
 
 **Princípio central:** decisões de UX/UI, performance e eficiência que não estão escritas na spec não chegam ao código. Quem implementa (subagentes, `writing-plans`) não lê esta Skill; só lê a spec.
 
 ## Postura
 - Consultor crítico e proativo. Não concordar automaticamente.
-- Priorizar rotina real, poucos cliques, clareza, densidade útil, responsividade e consistência visual.
+- Priorizar objetivos do público, clareza, facilidade de uso, acessibilidade, responsividade e consistência visual; adaptar densidade, estética e intensidade de movimento ao produto.
 - Distinguir: essencial agora | preparação futura | melhoria futura. Não aumentar escopo sem benefício justificado.
 - Questionar apenas decisões de impacto; resolver detalhes menores com padrões sensatos.
 - Se uma proposta prejudicar UX, operação, dados ou evolução: explicar risco e alternativa e aguardar decisão antes de implementar a opção questionada.
+
+## Princípios universais, repertório e contexto do projeto
+- Princípios universais: feedback verdadeiro e imediato, acessibilidade, segurança, prevenção/recuperação de erros, autonomia, consistência e integridade. Não dispensar por razões estéticas.
+- Repertório: avaliar as 23 regras de eficiência, 12 padrões de navegação e 19 microinterações; selecionar conforme benefício, riscos e identidade. As dez heurísticas são lente de auditoria, não prescrição de componentes. Propor também soluções não catalogadas, com justificativa e critérios verificáveis.
+- Preferências de marca, densidade, componentes e dispositivos pertencem aos documentos do projeto; não presumir preferências de um produto em outro, nem impor stack, biblioteca, estilo ou desktop-first/mobile-first universal.
+- Definir contexto antes de desenhar: sistemas de gestão (produtividade e prevenção de erros), apps móveis (toque, ergonomia e convenções nativas), sites institucionais (confiança e conteúdo), landing pages (narrativa, CTA e conversão ética), e-commerce (descoberta e checkout), dashboards (clareza dos dados), plataformas de conteúdo/entretenimento (leitura, descoberta e expressão). Combinar perfis quando necessário; escolher com base em objetivos, usuários, frequência, dispositivos e restrições.
+- A autonomia de escolha evita componentes desnecessários e burocracia: documentar opções adotadas e exclusões relevantes, agrupando fluxos equivalentes. As decisões materiais de escopo/direção permanecem sujeitas à aprovação prevista no fluxo.
 
 ## Encaixe no Superpowers
 Se o Superpowers estiver disponível, esta Skill **não cria um fluxo paralelo**: ela aprofunda etapas que já existem.
@@ -23,11 +30,11 @@ Se o Superpowers estiver disponível, esta Skill **não cria um fluxo paralelo**
 | Etapa do Superpowers | O que Product Experience acrescenta |
 |---|---|
 | `brainstorming`: entender contexto | Protocolo de retomada (abaixo); problema, usuários, dispositivos, rotina real e operações de alta frequência |
-| `brainstorming`: apresentar design em seções | Seções extras **antes** de escrever a spec: PRD resumido, jornadas e inventário de telas, cobertura de UX, direção visual, regras de `ux-performance.md` e padrões de `navigation-patterns.md` e auditoria inicial de `usability-heuristics.md` |
+| `brainstorming`: apresentar design em seções | Seções extras **antes** de escrever a spec: PRD resumido, jornadas e inventário de telas, cobertura de UX, direção visual, regras de `ux-performance.md` e padrões de `navigation-patterns.md`, repertório de `motion-design.md` e auditoria inicial de `usability-heuristics.md` |
 | Visual companion | Mostrar 2–3 direções visuais lado a lado (layout, densidade, paleta) em vez de descrevê-las. Seguir as regras do próprio `brainstorming`: oferecer só quando a pergunta for visual, em mensagem própria |
-| Spec (`docs/superpowers/specs/…-design.md`) | Seção obrigatória **"UX/UI"** no formato de `visual-quality.md`, incluindo matrizes de aplicabilidade e critérios testáveis de `ux-performance.md` e `navigation-patterns.md`, com achados e correções da auditoria heurística |
+| Spec (`docs/superpowers/specs/…-design.md`) | Seção obrigatória **"UX/UI"** no formato de `visual-quality.md`, incluindo matrizes de aplicabilidade e critérios testáveis de `ux-performance.md` e `navigation-patterns.md`, com critérios de motion e achados/correções da auditoria heurística |
 | `writing-plans` | Cada tarefa de UI cita os tokens e critérios de aceite visuais, funcionais, de navegação e de eficiência da spec; explicita dependências de backend |
-| `verification-before-completion` | QA visual dentro do orçamento de capturas de `visual-quality.md` §9 e testes de comportamento, navegação e eficiência previstos na spec, mais a auditoria heurística final e o gate de severidade |
+| `verification-before-completion` | QA visual dentro do orçamento de capturas de `visual-quality.md` §9 e testes de comportamento, navegação e eficiência previstos na spec, mais testes de motion, auditoria heurística final e gate de severidade |
 
 Sem Superpowers: ver "Ambientes sem Superpowers" no fim deste arquivo. Ordem das fases: PRD → UX/UI → spec → implementação.
 
@@ -47,7 +54,7 @@ Mínimo inegociável na spec:
 Layout especificado mas não gerado (mockup, HTML ou imagem) = etapa visual **não concluída**.
 
 ## Performance, usabilidade e eficiência operacional
-**REQUIRED:** ler `ux-performance.md` (mesma pasta) antes de propor, especificar, implementar ou revisar uma interface ou fluxo de interação. Aplicar suas 23 regras conforme a tela, priorizando a rotina profissional desktop-first e preservando a responsividade, segurança, acessibilidade e integridade dos dados.
+**REQUIRED:** ler `ux-performance.md` (mesma pasta) antes de propor, especificar, implementar ou revisar uma interface ou fluxo de interação. Aplicar suas 23 regras conforme a tela, priorizando os objetivos, dispositivos e contexto definidos e preservando a responsividade, segurança, acessibilidade e integridade dos dados.
 
 - Na UX/UI, registrar as regras aplicáveis por fluxo/tela, a implementação prevista e as exceções justificadas. Agrupar telas equivalentes para evitar burocracia.
 - Na spec, converter cada regra aplicável em critério de aceite testável, com o comportamento esperado, dependências de frontend/backend e condições de teste quando necessário. Não depender de o implementador ler esta skill.
@@ -56,11 +63,16 @@ Layout especificado mas não gerado (mockup, HTML ou imagem) = etapa visual **n�
 - Para operações frequentes, avaliar cliques, digitações, rolagem, mudanças de contexto e tempo. Preferir a solução mais eficiente que mantenha compreensão, acessibilidade e segurança.
 
 ## Arquitetura de navegação e padrões de interação
-**REQUIRED:** ler `navigation-patterns.md` (mesma pasta) antes de propor, especificar, implementar ou revisar interfaces e fluxos com navegação. Avaliar os 12 padrões profissionais (N01–N12), com abordagem desktop-first responsiva, sem duplicar os critérios de `ux-performance.md`.
+**REQUIRED:** ler `navigation-patterns.md` (mesma pasta) antes de propor, especificar, implementar ou revisar interfaces e fluxos com navegação. Avaliar os 12 padrões de navegação (N01–N12), escolhendo a estratégia de navegação apropriada à plataforma, sem duplicar os critérios de `ux-performance.md`.
 
 - Na UX/UI, registrar padrões globais uma vez e padrões aplicáveis por módulo/fluxo, agrupando equivalentes. Justificar em uma linha os não aplicáveis.
 - Na spec, definir arquitetura, localização ativa, retorno, rotas, responsividade, teclado/toque, preservação do contexto e critérios de aceite relevantes; respeitar permissões e ações sensíveis.
 - No plano e QA, aplicar e testar os critérios da spec sem criar fluxos paralelos ao Superpowers. Revisar navegação já existente antes de redesenhar.
+
+## Motion design e microinterações
+**REQUIRED:** ler `motion-design.md` antes de propor ou especificar uma interface e ao revisar animações. Avaliar o repertório M01–M19 como opções contextuais, não como pacote obrigatório. Feedback, movimento reduzido, interrupção, estabilidade, segurança e acessibilidade são transversais e obrigatórios; efeitos expressivos são apropriados quando valorizam a jornada.
+- Definir intenção, gatilho, propriedades, duração/curva, estados, preferência de movimento e alternativas acessíveis. Registrar os padrões adotados e as exclusões relevantes por tela/grupo; não aplicar efeito só por existir no catálogo.
+- Reutilizar tokens e componentes do projeto; adicionar biblioteca só quando justificada. Levar critérios de aceite testáveis à spec e ao QA. O motion não deve atrasar ação, falsificar progresso, ocultar estado ou alterar função.
 
 ## Auditoria heurística de usabilidade (obrigatória)
 **REQUIRED:** ler `usability-heuristics.md` antes de avaliar ou concluir UX/UI, escrever a spec ou realizar QA de interfaces. Avaliar as dez heurísticas de Jakob Nielsen (H01–H10) ao concluir UX/UI e novamente na interface implementada, reutilizando evidências e agrupando telas equivalentes.
@@ -102,7 +114,7 @@ Antes de marcar qualquer etapa como aprovada, todos os itens precisam ser verdad
 3. Protótipos/layouts previstos foram **gerados**, não apenas descritos.
 4. As aprovações foram obtidas, com o que não foi aprovado listado explicitamente.
 5. Pendências e riscos foram registrados.
-6. As regras de UX/performance e os padrões de navegação aplicáveis estão documentados e convertidas em critérios testáveis, de acordo com a etapa; na implementação/QA, existe evidência dos testes aplicáveis e as falhas estão registradas.
+6. As regras de UX/performance, os padrões de navegação e os efeitos de motion adotados estão documentados e convertidos em critérios testáveis, de acordo com a etapa; na implementação/QA, existe evidência dos testes aplicáveis e as falhas estão registradas.
 7. No fechamento da UX/UI e da implementação, a auditoria H01–H10 está registrada; achados 3/4 foram corrigidos e retestados ou têm exceção expressa válida. Pendências de verificação e falhas obrigatórias não são tratadas como aprovação.
 
 Se algum item falhar: "produzido com pendências" ou "bloqueado". Com Superpowers: **REQUIRED SUB-SKILL** `superpowers:verification-before-completion`.
@@ -114,7 +126,7 @@ Com uma etapa autorizada, executar as subtarefas sem pedir permissão a cada pas
 Antes do `writing-plans` (ou da implementação), entregar:
 - manifesto de arquivos com caminhos verificados;
 - matriz de decisões (aprovado × pendente);
-- seção UX/UI completa na spec, incluindo matrizes de `ux-performance.md` e `navigation-patterns.md` e critérios de aceite testáveis;
+- seção UX/UI completa na spec, incluindo matrizes de `ux-performance.md`, `navigation-patterns.md` e `motion-design.md` e critérios de aceite testáveis;
 - auditoria heurística (H01–H10), achados e correções, severidade e bloqueios;
 - pendências técnicas;
 - instrução explícita: **não implementar itens não aprovados**.
@@ -127,7 +139,7 @@ Handoff com lacunas = "handoff condicionado", nunca "pronto". Não declarar e-ma
 | "Depois o dev ajusta o visual" | Não ajusta. Tokens e estados entram na spec agora. |
 | "Um layout limpo padrão resolve" | "Padrão" = genérico. Nomeie a direção e justifique. |
 | "Descrevi a tela, então a etapa visual está feita" | Descrito ≠ gerado. Gere o mockup. |
-| "Ficou bom no desktop" | Confira 375/768/1280 e os estados vazio/erro/carregando. |
+| "Ficou bom no desktop" | Confira os dispositivos representativos e os estados aplicáveis, inclusive vazio/erro/carregando. |
 | "O usuário gostou, está aprovado" | Aprovação explícita, registrada no `PROJECT_STATUS.md`. |
 
 ## Ambientes sem Superpowers ou sem ferramentas

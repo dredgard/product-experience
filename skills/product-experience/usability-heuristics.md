@@ -1,6 +1,6 @@
 # Auditoria heurística de usabilidade
 
-Referência: as dez heurísticas de Jakob Nielsen, adaptadas à rotina dos Boards e demais sistemas profissionais. São princípios de avaliação, não dez novos componentes. Use as 23 regras de `ux-performance.md` e os 12 padrões de `navigation-patterns.md` como critérios de implementação; não duplique evidências nem force padrões não aplicáveis.
+Referência: as dez heurísticas de Jakob Nielsen, aplicáveis a sistemas web/desktop, apps móveis, sites, landing pages e demais experiências digitais. São princípios de avaliação, não dez novos componentes. Use as 23 regras de `ux-performance.md` e os 12 padrões de `navigation-patterns.md` como critérios de implementação; não duplique evidências nem force padrões não aplicáveis.
 
 ## As dez heurísticas (H01–H10)
 
@@ -13,7 +13,7 @@ Referência: as dez heurísticas de Jakob Nielsen, adaptadas à rotina dos Board
 | H05 | Prevenção de erros | Validação, restrições, identificação de duplicidade e confirmação proporcional ao risco evitam erros previsíveis; o servidor protege integridade e autorização. |
 | H06 | Reconhecimento em vez de memorização | Opções, contexto, rótulos, sugestões e registros recentes autorizados reduzem a necessidade de lembrar informações de outras telas. |
 | H07 | Flexibilidade e eficiência de uso | Usuários frequentes têm atalhos, ações em lote, preferências e caminhos curtos quando úteis; iniciantes mantêm caminhos claros e acessíveis. |
-| H08 | Design estético e minimalista | A hierarquia destaca informações necessárias; densidade útil sem poluição, excesso de rolagem ou ocultação de funções essenciais. |
+| H08 | Design estético e minimalista | A hierarquia destaca informações necessárias; densidade e espaço coerentes com o objetivo, sem poluição, rolagem injustificada ou ocultação de funções essenciais. |
 | H09 | Reconhecer, diagnosticar e recuperar-se de erros | Mensagens em linguagem clara dizem o que ocorreu e como corrigir; entradas válidas são preservadas e tentativas são seguras. |
 | H10 | Ajuda e documentação | Ajuda contextual, rótulos, tooltips acessíveis e orientações curtas são encontráveis quando necessários; ajudam a executar tarefas, não compensam interface confusa. |
 
