@@ -35,7 +35,7 @@ Feche e abra uma nova sessão.
 ```
 /plugin marketplace update product-experience
 ```
-Depois, abra uma nova sessão e confirme se a skill está na versão 3.2.0 ou posterior. Se ainda estiver na versão anterior, use o gerenciador de plugins do Claude Code para atualizar o plugin instalado.
+Depois, abra uma nova sessão e confirme se a skill está na versão 3.3.0 ou posterior. Se ainda estiver na versão anterior, use o gerenciador de plugins do Claude Code para atualizar o plugin instalado.
 
 ### Alternativa sem plugin (cópia manual)
 Use esta opção se não puder usar o sistema de plugins. **Escolha só uma das duas formas**: instalar como plugin e por cópia ao mesmo tempo duplica a skill.
@@ -84,7 +84,7 @@ Se a área **Plugins** não aparecer no seu plano, use a Opção B.
 ### Opção B: Projeto (funciona em qualquer plano com Projetos)
 1. Crie um Projeto chamado **Product Experience**.
 2. Nas **instruções do Projeto**, cole o conteúdo de `skills/product-experience/SKILL.md`, sem o bloco `---` do início.
-3. Nos **arquivos do Projeto**, adicione `visual-quality.md`, `ux-performance.md`, `navigation-patterns.md` e `project-status-template.md`. O SKILL.md faz referência a eles pelo nome.
+3. Nos **arquivos do Projeto**, adicione `visual-quality.md`, `ux-performance.md`, `navigation-patterns.md`, `usability-heuristics.md` e `project-status-template.md`. O SKILL.md faz referência a eles pelo nome.
 4. Inicie as conversas de produto **dentro desse Projeto**. Fora dele, a skill não vale.
 
 **Limitações no ChatGPT:**
@@ -98,13 +98,13 @@ Se a área **Plugins** não aparecer no seu plano, use a Opção B.
 mkdir -p ~/.agents/skills
 cp -R skills/product-experience ~/.agents/skills/
 ```
-Para atualizar no Codex CLI, faça `git pull --ff-only` no clone e execute novamente o comando de cópia. Em uma nova sessão, confirme que a versão está atualizada e que `ux-performance.md` e `navigation-patterns.md` estão presentes.
+Para atualizar no Codex CLI, faça `git pull --ff-only` no clone e execute novamente o comando de cópia. Em uma nova sessão, confirme que a versão está atualizada e que `ux-performance.md`, `navigation-patterns.md` e `usability-heuristics.md` estão presentes.
 
 ---
 
-## Verificação da versão 3.2.0
-- Confirme a versão no `SKILL.md` e a presença de `ux-performance.md` e `navigation-patterns.md` junto dele.
-- Em uma nova sessão, solicite uma tela de uso profissional e confirme que a spec registra as regras e padrões N01–N11 aplicáveis, exceções justificadas e critérios testáveis.
+## Verificação da versão 3.3.0
+- Confirme a versão no `SKILL.md` e a presença de `ux-performance.md`, `navigation-patterns.md` e `usability-heuristics.md` junto dele.
+- Em uma nova sessão, solicite uma tela de uso profissional e confirme que a spec registra as regras e padrões N01–N12 aplicáveis, exceções justificadas, critérios testáveis e auditoria H01–H10 com evidências e severidade.
 - Se houver instalações manuais e via plugin simultâneas, escolha apenas uma para evitar versões conflitantes.
 
 ## Problemas comuns

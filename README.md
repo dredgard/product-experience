@@ -20,7 +20,8 @@ skills/product-experience/
   SKILL.md                     regras principais
   visual-quality.md            direção visual, tokens, estados, responsivo, anti-padrões, modelo da seção UX/UI
   ux-performance.md            23 regras de performance, usabilidade e eficiência operacional
-  navigation-patterns.md       11 padrões de navegação e interação profissional
+  navigation-patterns.md       12 padrões de navegação e interação profissional
+  usability-heuristics.md      10 heurísticas de Nielsen, auditoria e gate de severidade
   project-status-template.md   modelo de PROJECT_STATUS.md
 .claude-plugin/                manifesto de plugin e marketplace do Claude Code
 scripts/                       geração do ZIP e instalação manual
@@ -30,10 +31,11 @@ docs/INSTALACAO.md             manual de instalação
 
 ## Publicar uma nova versão
 1. Atualize a versão em `.claude-plugin/plugin.json` e `.claude-plugin/marketplace.json`.
-2. Crie e envie uma tag: `git tag v3.2.0 && git push origin v3.2.0`.
+2. Crie e envie uma tag: `git tag v3.3.0 && git push origin v3.3.0`.
 3. O GitHub Actions gera o `product-experience.zip` e o anexa ao Release.
 
 ## Histórico
+- **v3.3.0:** N12 (Menu Aim / Safe Triangle) para submenus em cascata e auditoria obrigatória das dez heurísticas de Nielsen (H01–H10) na UX/UI e pós-implementação, com severidade 0–4 e bloqueio de aprovação para achados graves sem exceção expressa. Preserva as 23 regras de performance e os 11 padrões anteriores.
 - **v3.2.0:** arquitetura de navegação profissional com 11 padrões N01–N11, matriz por módulo, atalhos, command palette, preservação de contexto, acessibilidade, deep linking e QA de navegação. Mantém as 23 regras da v3.1.0.
 - **v3.1.0:** 23 regras de performance, usabilidade e eficiência operacional; desktop-first responsivo, matriz de aplicabilidade, critérios de aceite, integração ao Superpowers, QA comportamental e testes de regressão.
 - **v3.0.1:** resposta no chat enxuta (entregáveis em arquivos) e orçamento de capturas na verificação visual.

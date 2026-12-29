@@ -15,7 +15,9 @@
 | Plano de implementação | não iniciado | | |
 | QA visual (375/768/1280) | não iniciado | | |
 | QA de performance, usabilidade e eficiência (regras aplicáveis) | não iniciado | | |
-| QA de navegação profissional (N01–N11 aplicáveis) | não iniciado | | |
+| QA de navegação profissional (N01–N12 aplicáveis) | não iniciado | | |
+| Auditoria heurística UX/UI (H01–H10) | não iniciado | | |
+| Auditoria heurística pós-implementação (H01–H10) | não iniciado | | |
 
 Status possíveis: não iniciado | em elaboração | produzido | validado | aprovado | bloqueado
 
@@ -28,6 +30,10 @@ Status possíveis: não iniciado | em elaboração | produzido | validado | apro
 
 ## Pendências, riscos e dependências
 -
+
+## Exceções de auditoria heurística autorizadas
+| Achado / severidade | Risco e justificativa | Autorização expressa / evidência | Escopo e ação futura |
+|---|---|---|---|
 
 ## Próxima ação executável
 -

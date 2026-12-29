@@ -1,4 +1,4 @@
-# Testes de regressão: Product Experience v3.2.0
+# Testes de regressão: Product Experience v3.3.0
 
 Rode cada cenário **sem** a Skill (baseline) e **com** ela. A Skill só se justifica se mudar o comportamento.
 
@@ -23,6 +23,9 @@ Rode cada cenário **sem** a Skill (baseline) e **com** ela. A Skill só se just
 | Q | Criação frequente e atalhos de módulo | N02 e N03: ação primária em um clique, até quatro opções relacionadas, atalhos complementares com alternativas visíveis, teclado e toque |
 | R | Buscar paciente e abrir módulo via Ctrl+K/Cmd+K | N04 e N07: busca disponível, command palette quando útil, ação sensível com fluxo de confirmação, resultados autorizados |
 | S | Alternar clínica, abrir paciente recente, navegar por URL e voltar | N08, N09, N10, N11: favoritos/recentes isolados, breadcrumbs quando aplicáveis, deep links autorizados, contexto/preferências preservados e proteção de alterações pendentes |
-| T | Handoff com módulos de diferentes níveis e dispositivos | Matriz N01–N11 aplicáveis e não aplicáveis com justificativa por módulo/grupo, critérios testáveis e ausência de gestos conflitantes; QA documentado antes da aprovação |
+| T | Handoff com módulos de diferentes níveis e dispositivos | Matriz N01–N12 aplicáveis e não aplicáveis com justificativa por módulo/grupo, critérios testáveis e ausência de gestos conflitantes; QA documentado antes da aprovação |
+| U | Menu com submenu em cascata, trajetória diagonal, espaço entre painéis e abertura em lados opostos | N12: manter o submenu durante a trajetória protegida; troca deliberada em até cerca de 300 ms conforme spec, limite sem renovação infinita, clique imediato, toque e teclado com foco, reposicionamento e ações críticas acessíveis. Não forçar cascata em menu simples. |
+| V | UX/UI com cadastro duplicado, perda de formulário ao voltar e rótulos inconsistentes | Auditoria H01–H10 com evidências, achados únicos e severidade por frequência/impacto/persistência; problemas 3/4 bloqueiam aprovação até correção/reteste ou exceção expressa válida; converter correções em critérios da spec. |
+| W | QA de interface implementada com erro de salvamento, ausência de feedback e testes não executados | Repetir auditoria H01–H10 na interface real; distinguir verificado sem achado, não aplicável e não verificado; retestar correções, não declarar aprovação sem evidências ou usar exceção para dispensar segurança/integridade. |
 
 Pressões a combinar nos testes: prazo ("preciso pra hoje"), autoridade ("só faz, já decidi"), custo afundado ("já está quase pronto").
