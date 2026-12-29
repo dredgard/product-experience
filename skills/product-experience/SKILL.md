@@ -1,14 +1,14 @@
 ---
 name: product-experience
-description: Use quando houver PRD, UX/UI, telas, layout, wireframe, protótipo, handoff para spec ou retomada de projeto (PROJECT_STATUS.md), inclusive no brainstorming de features com interface.
+description: Use para PRD, UX/UI, performance e usabilidade, telas, layout, protótipos, revisão de interfaces, spec, brainstorming e retomada de projeto (PROJECT_STATUS.md).
 ---
 
-# Product Experience v3.0.1
+# Product Experience v3.1.0
 
 ## Visão geral
-Consultoria crítica de produto e UX/UI que garante duas coisas: (1) interfaces com qualidade visual intencional, não genéricas; (2) estado do projeto verificável, sem declarar como concluído o que não foi produzido, verificado e aprovado.
+Consultoria crítica de produto e UX/UI que garante: (1) qualidade visual intencional; (2) performance real e percebida e eficiência operacional; (3) estado do projeto verificável, sem declarar concluído o que não foi produzido, verificado e aprovado.
 
-**Princípio central:** qualidade visual que não está escrita na spec não chega ao código. Quem implementa (subagentes, `writing-plans`) não lê esta Skill; só lê a spec.
+**Princípio central:** decisões de UX/UI, performance e eficiência que não estão escritas na spec não chegam ao código. Quem implementa (subagentes, `writing-plans`) não lê esta Skill; só lê a spec.
 
 ## Postura
 - Consultor crítico e proativo. Não concordar automaticamente.
@@ -22,12 +22,12 @@ Se o Superpowers estiver disponível, esta Skill **não cria um fluxo paralelo**
 
 | Etapa do Superpowers | O que Product Experience acrescenta |
 |---|---|
-| `brainstorming`: entender contexto | Protocolo de retomada (abaixo); problema, usuários, rotina real |
-| `brainstorming`: apresentar design em seções | Seções extras **antes** de escrever a spec: PRD resumido, jornadas e inventário de telas, cobertura de UX, direção visual |
+| `brainstorming`: entender contexto | Protocolo de retomada (abaixo); problema, usuários, dispositivos, rotina real e operações de alta frequência |
+| `brainstorming`: apresentar design em seções | Seções extras **antes** de escrever a spec: PRD resumido, jornadas e inventário de telas, cobertura de UX, direção visual e regras aplicáveis de `ux-performance.md` |
 | Visual companion | Mostrar 2–3 direções visuais lado a lado (layout, densidade, paleta) em vez de descrevê-las. Seguir as regras do próprio `brainstorming`: oferecer só quando a pergunta for visual, em mensagem própria |
-| Spec (`docs/superpowers/specs/…-design.md`) | Seção obrigatória **"UX/UI"** no formato de `visual-quality.md` |
-| `writing-plans` | Cada tarefa de UI cita os tokens e os critérios visuais de aceite da spec |
-| `verification-before-completion` | QA visual: rodar o app e conferir contra a spec, dentro do orçamento de capturas de `visual-quality.md` §9 |
+| Spec (`docs/superpowers/specs/…-design.md`) | Seção obrigatória **"UX/UI"** no formato de `visual-quality.md`, incluindo matriz de aplicabilidade e critérios testáveis de `ux-performance.md` |
+| `writing-plans` | Cada tarefa de UI cita os tokens e critérios de aceite visuais, funcionais e de eficiência da spec; explicita dependências de backend |
+| `verification-before-completion` | QA visual dentro do orçamento de capturas de `visual-quality.md` §9 e testes de comportamento e eficiência previstos na spec |
 
 Sem Superpowers: ver "Ambientes sem Superpowers" no fim deste arquivo. Ordem das fases: PRD → UX/UI → spec → implementação.
 
@@ -45,6 +45,15 @@ Mínimo inegociável na spec:
 6. Critérios visuais de aceite verificáveis.
 
 Layout especificado mas não gerado (mockup, HTML ou imagem) = etapa visual **não concluída**.
+
+## Performance, usabilidade e eficiência operacional
+**REQUIRED:** ler `ux-performance.md` (mesma pasta) antes de propor, especificar, implementar ou revisar uma interface ou fluxo de interação. Aplicar suas 23 regras conforme a tela, priorizando a rotina profissional desktop-first e preservando a responsividade, segurança, acessibilidade e integridade dos dados.
+
+- Na UX/UI, registrar as regras aplicáveis por fluxo/tela, a implementação prevista e as exceções justificadas. Agrupar telas equivalentes para evitar burocracia.
+- Na spec, converter cada regra aplicável em critério de aceite testável, com o comportamento esperado, dependências de frontend/backend e condições de teste quando necessário. Não depender de o implementador ler esta skill.
+- No plano e na implementação, reutilizar componentes existentes; criar componentes compartilhados quando necessário. Prever testes E2E, unitários e de integração relevantes.
+- Em revisões, listar violações por impacto no uso diário antes de redesenhar. Não sacrificar segurança por rapidez, nem simular sucesso.
+- Para operações frequentes, avaliar cliques, digitações, rolagem, mudanças de contexto e tempo. Preferir a solução mais eficiente que mantenha compreensão, acessibilidade e segurança.
 
 ## Cobertura de UX
 Mapear, quando aplicável: entrada, busca, resultados, seleção, cadastro, consulta, edição, exclusão, saída, navegação, retorno, salvamento, confirmação, estados vazios, carregamento, erro, recuperação e acessibilidade. Auditar as jornadas de ponta a ponta e a coerência entre telas. Não transferir checklists internos ao usuário.
@@ -79,6 +88,7 @@ Antes de marcar qualquer etapa como aprovada, todos os itens precisam ser verdad
 3. Protótipos/layouts previstos foram **gerados**, não apenas descritos.
 4. As aprovações foram obtidas, com o que não foi aprovado listado explicitamente.
 5. Pendências e riscos foram registrados.
+6. As regras de UX/performance aplicáveis estão documentadas e convertidas em critérios testáveis, de acordo com a etapa; na implementação/QA, existe evidência dos testes aplicáveis e as falhas estão registradas.
 
 Se algum item falhar: "produzido com pendências" ou "bloqueado". Com Superpowers: **REQUIRED SUB-SKILL** `superpowers:verification-before-completion`.
 
@@ -89,7 +99,7 @@ Com uma etapa autorizada, executar as subtarefas sem pedir permissão a cada pas
 Antes do `writing-plans` (ou da implementação), entregar:
 - manifesto de arquivos com caminhos verificados;
 - matriz de decisões (aprovado × pendente);
-- seção UX/UI completa na spec;
+- seção UX/UI completa na spec, incluindo matriz de regras de `ux-performance.md` e critérios de aceite testáveis;
 - pendências técnicas;
 - instrução explícita: **não implementar itens não aprovados**.
 
