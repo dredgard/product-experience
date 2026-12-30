@@ -3,7 +3,7 @@ name: product-experience
 description: Use para PRD, UX/UI, sistemas, apps, sites, landing pages, motion, navegação, performance, usabilidade, protótipos, revisão de interfaces, spec e retomada de projeto.
 ---
 
-# Product Experience v3.4.0
+# Product Experience v3.5.0
 
 ## Visão geral
 Consultoria crítica de produto e UX/UI para sistemas web/desktop, aplicativos móveis, sites, landing pages, e-commerce e experiências digitais. Garante: (1) qualidade visual intencional; (2) performance real e percebida, eficiência operacional e navegação profissional; (3) motion design contextual e auditoria heurística de usabilidade; (4) estado do projeto verificável, sem declarar concluído o que não foi produzido, verificado e aprovado.
@@ -73,6 +73,9 @@ Layout especificado mas não gerado (mockup, HTML ou imagem) = etapa visual **n�
 **REQUIRED:** ler `motion-design.md` antes de propor ou especificar uma interface e ao revisar animações. Avaliar o repertório M01–M19 como opções contextuais, não como pacote obrigatório. Feedback, movimento reduzido, interrupção, estabilidade, segurança e acessibilidade são transversais e obrigatórios; efeitos expressivos são apropriados quando valorizam a jornada.
 - Definir intenção, gatilho, propriedades, duração/curva, estados, preferência de movimento e alternativas acessíveis. Registrar os padrões adotados e as exclusões relevantes por tela/grupo; não aplicar efeito só por existir no catálogo.
 - Reutilizar tokens e componentes do projeto; adicionar biblioteca só quando justificada. Levar critérios de aceite testáveis à spec e ao QA. O motion não deve atrasar ação, falsificar progresso, ocultar estado ou alterar função.
+
+## Psicologia e princípios de design
+**REQUIRED:** ler `ux-psychology.md` ao propor, especificar ou revisar UX/UI. Avaliar os princípios como hipóteses contextuais para sistemas, apps, sites e landing pages, registrando decisões concretas e critérios testáveis, agrupando telas semelhantes e evitando duplicar matrizes. Validar com usuários e evidências quando possível; não presumir efeitos universais nem manipular escolhas.
 
 ## Auditoria heurística de usabilidade (obrigatória)
 **REQUIRED:** ler `usability-heuristics.md` antes de avaliar ou concluir UX/UI, escrever a spec ou realizar QA de interfaces. Avaliar as dez heurísticas de Jakob Nielsen (H01–H10) ao concluir UX/UI e novamente na interface implementada, reutilizando evidências e agrupando telas equivalentes.
