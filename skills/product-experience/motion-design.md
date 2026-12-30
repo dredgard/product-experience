@@ -11,6 +11,21 @@ Repertório M01–M19 para sistemas web/desktop, apps móveis, sites institucion
 - **Estabilidade:** sem recontagem/replay de entrada em cada visita/refetch; evitar loops e efeitos decorativos contínuos, saltos de layout, deslocamento de alvo, perda de foco e animações que competem. Conteúdo e ação permanecem utilizáveis durante a transição. Preferir recursos já disponíveis no projeto e padrões nativos.
 - **Decisão contextual:** em gestão e produtividade, discrição e precisão; em mobile, resposta tátil/visual, ergonomia e convenções do sistema; em sites e landing pages, narrativa, identidade, leitura e conversão ética; em e-commerce, descoberta, feedback e checkout; em dashboards, comunicação fiel de dados; em entretenimento, expressão e controle. A intenção importa mais que a quantidade de efeitos.
 
+## Princípios adicionais de movimento
+
+Estes princípios complementam M01–M19 e são opções, não efeitos obrigatórios. Selecionar pela intenção, público, dispositivo, frequência e identidade; em sistemas de trabalho, privilegiar discrição, enquanto em apps e experiências de marca o movimento pode ser mais expressivo quando útil.
+
+- **Exagero contido e overshoot:** leve passagem pelo estado final em confirmações reais ou aberturas quando esclarecer; evitar em erros, transações financeiras e ações destrutivas.
+- **Origem e continuidade (shared element):** quando útil, relacionar visualmente o elemento acionado ao painel ou detalhe que abre; preservar contexto e foco, sem exigir transição quando inadequada.
+- **Escalonamento (stagger):** entrada sequencial apenas quando melhora leitura, com intervalos de referência de 20–40 ms e limite de duração acumulada; conteúdo já utilizável, sem repetir a cada atualização.
+- **Squash and stretch:** deformação sutil e opcional no pressionamento expressivo, sem deslocar área acionável ou comprometer precisão.
+- **Antecipação:** recuo ou preparação visual opcional, sem atrasar início da ação ou bloquear interação.
+- **Trajetória curva:** opcional quando comunica relação espacial ou identidade; trajetórias simples são adequadas e podem ser preferíveis.
+- **Ação secundária:** reforço único, discreto e verdadeiro, sem pulso contínuo ou sobreposição ao conteúdo.
+- **Profundidade:** escurecimento ou elevação podem comunicar contexto de modal ou painel; escala do fundo é opcional, respeitando foco, contraste e leitura.
+
+Para efeitos adotados especifique gatilho, duração, interrupção, estado final, redução de movimento e critérios testáveis; teste desempenho representativo e acessibilidade. Priorize transform e opacity, permitindo outras propriedades com justificativa e medição. Feedback imediato é alvo de até 100 ms em condições representativas; a ação não espera animação.
+
 ## Catálogo
 
 Classificação: **prioritário quando útil** = considerar primeiro se o componente existe e o movimento agrega; **recomendado** = avaliar benefício; **seletivo** = apenas nos contextos adequados; **opcional expressivo** = não obrigatório, justificável em experiências de marca; **transversal** = requisito de qualidade de toda animação adotada. Mesmo padrão prioritário pode ser dispensado quando a alternativa sem animação é superior. Os critérios abaixo se aplicam somente quando adotados, além dos princípios universais.
