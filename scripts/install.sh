@@ -1,10 +1,11 @@
 #!/usr/bin/env sh
-# Instalação manual no Claude Code (macOS/Linux), sem o sistema de plugins.
-# Copia a skill para ~/.claude/skills/product-experience (vale para todos os projetos).
-set -e
+# Instala as seis skills preservando referências entre pastas.
+set -eu
 cd "$(dirname "$0")/.."
-DEST="$HOME/.claude/skills/product-experience"
-mkdir -p "$HOME/.claude/skills"
-rm -rf "$DEST"
-cp -R skills/product-experience "$DEST"
-echo "Instalado em $DEST. Abra uma nova sessão do Claude Code."
+dest="${HOME}/.claude/skills"
+mkdir -p "$dest"
+for name in product-experience produto-fluxos design-visual componentes-interacoes navegacao-responsividade auditoria-ux-ui; do
+  mkdir -p "$dest/$name"
+  cp -R "skills/$name/." "$dest/$name/"
+done
+echo "Seis skills instaladas em $dest."

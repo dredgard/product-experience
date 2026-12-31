@@ -3,7 +3,7 @@ name: product-experience
 description: Use para PRD, UX/UI, sistemas, apps, sites, landing pages, motion, navegação, performance, usabilidade, protótipos, revisão de interfaces, spec e retomada de projeto.
 ---
 
-# Product Experience v3.6.0
+# Product Experience v3.7.0
 
 ## Visão geral
 Consultoria crítica de produto e UX/UI para sistemas web/desktop, aplicativos móveis, sites, landing pages, e-commerce e experiências digitais. Garante: (1) qualidade visual intencional; (2) performance real e percebida, eficiência operacional e navegação profissional; (3) motion design contextual e auditoria heurística de usabilidade; (4) estado do projeto verificável, sem declarar concluído o que não foi produzido, verificado e aprovado.
@@ -41,6 +41,24 @@ Ao elaborar a spec, não entregue somente sequência operacional: para os compon
 Em análise de interface existente, primeiro examine a evidência disponível e o contexto real; avalie separadamente fluxo, experiência, UI/estética, interação dos componentes, comportamento responsivo e acessibilidade. Sugira melhorias específicas para cada tela, priorizadas por impacto e frequência, justificando benefício, risco e esforço estimado apenas quando houver base; identifique o estado atual, a mudança proposta e como verificar. Não afirme uso real, aparência, responsividade, funcionalidade ou defeito que não foi observado. Em falta de captura, código, tela ou teste, indique não verificado e o próximo meio de avaliação. Mantenha o escopo solicitado.
 
 Desktop, tablet e celular devem ser considerados em todo projeto: defina os dispositivos e larguras efetivamente suportados conforme objetivos e decisões do usuário. Para os não suportados ou não verificáveis, registre a justificativa ou pendência, sem inventar implementação ou impor suporte ao projeto. Em densidade operacional, preserve velocidade e legibilidade; premium significa acabamento, hierarquia, consistência e confiança, não um estilo universal ou efeitos supérfluos.
+
+## Coordenação e cinco especialidades
+Esta é a skill coordenadora do plugin. Ela se aplica a descoberta, análise, PRD, UX/UI, protótipos, spec, implementação, melhorias, revisão e correção de falhas. O pedido do usuário define o resultado: um pedido de implementar, melhorar ou corrigir autoriza executar o trabalho pertinente no projeto acessível, sem parar em análise ou plano. Não implemente quando o pedido estiver limitado à análise, nem ultrapasse o escopo ou publique sem autorização.
+
+As cinco skills, que também podem ser invocadas isoladamente, são:
+1. `produto-fluxos`: problema, usuários, tarefas, regras, jornadas e eficiência.
+2. `design-visual`: direção visual, layout, identidade, hierarquia, densidade e acabamento.
+3. `componentes-interacoes`: componentes, estados, comportamento, feedback e motion.
+4. `navegacao-responsividade`: navegação, contexto, desktop, tablet, celular e modalidades de entrada.
+5. `auditoria-ux-ui`: auditoria integrada, evidências, acessibilidade, critérios e verificação.
+
+**Execução coordenada por padrão:** para pedidos completos envolvendo produto ou interface, leia e aplique as cinco skills nessa sequência. Use os mecanismos de invocação do ambiente quando disponíveis; caso contrário, leia seus respectivos `SKILL.md` e execute suas instruções no mesmo agente. Isso não pressupõe subagentes nem trabalho paralelo. Transmita, por tela ou grupo realmente equivalente, o contexto, evidências, decisões, pendências e critérios de cada etapa para a seguinte. A auditoria integra todas as áreas e verifica a fidelidade do resultado. Avalie sistematicamente todo o repertório vigente, inclusive futuras adições e itens não numerados, conforme a seção de análise sistemática e a avaliação por tela. Agrupe evidências sem omitir itens. Não finja que uma skill foi acionada, um item verificado ou um teste executado se não ocorreu.
+
+Para implementação, aplicar as decisões pertinentes, preservar código e padrões existentes, realizar testes adequados e verificar os resultados visuais e comportamentais possíveis. Para uma análise, entregar achados e sugestões específicas. Para uma spec, levar as decisões e critérios para quem implementa. Para correção pontual ou pedido explicitamente restrito, respeitar esse escopo, executar apenas o que for pertinente, registrar de modo sucinto avaliações não aplicáveis ou não verificadas e não exigir PRD, mockup ou aprovação extra que não seja necessário. Corrigir um bloqueio real ou explicar a limitação; não abandonar trabalho autorizado.
+
+**Acionamento independente:** quando o usuário chamar uma especialidade ou solicitar escopo explicitamente limitado, executar a especialidade correspondente por si só, com suas referências compartilhadas. Sinalizar impactos relevantes em outras áreas sem ampliar o trabalho nem representar as demais como executadas. A skill independente pode analisar, especificar, implementar, melhorar ou corrigir dentro de seu escopo e das permissões disponíveis.
+
+**Sugestões numeradas:** em todas as respostas do plugin e de suas especialidades, sempre que houver sugestões, alternativas, recomendações ou propostas distintas para decisão ou referência do usuário, apresentá-las em lista numerada com uma ideia por item. Use números estáveis durante a mesma discussão e, ao acrescentar novas opções ao conjunto, continue a numeração; não altere o significado de um número previamente apresentado. Em uma nova lista sobre outro assunto, indique o contexto para evitar ambiguidade. Não force numeração em explicações, constatações, ações já realizadas ou mensagens sem sugestões. Quando o usuário solicitar formato específico, preserve esse formato e numere as sugestões de modo compatível.
 
 ## Encaixe no Superpowers
 Se o Superpowers estiver disponível, esta Skill **não cria um fluxo paralelo**: ela aprofunda etapas que já existem.

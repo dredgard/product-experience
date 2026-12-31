@@ -12,12 +12,11 @@ Veja **[docs/INSTALACAO.md](docs/INSTALACAO.md)**. Resumo para o Claude Code:
 /plugin marketplace add dredgard/product-experience
 /plugin install product-experience@product-experience
 ```
-Na página Releases: `product-experience.zip` para o claude.ai e `product-experience-plugin.zip` para o ChatGPT.
+O pacote de plugin inclui a coordenadora e as cinco especialidades. O ZIP de skill individual contém apenas a coordenadora e não oferece a arquitetura completa; sua compatibilidade no claude.ai precisa de validação.
 
 ## Estrutura
 ```
-skills/product-experience/
-  SKILL.md                     regras principais
+skills/\n  produto-fluxos/              produto e jornadas\n  design-visual/               design e layout\n  componentes-interacoes/      componentes e motion\n  navegacao-responsividade/    navegação e dispositivos\n  auditoria-ux-ui/             auditoria e verificação\n  product-experience/          coordenadora e referências\n  SKILL.md                     regras principais
   visual-quality.md            direção visual, tokens, estados, responsivo, anti-padrões, modelo da seção UX/UI
   interaction-design.md        avaliação por tela, componentes, comportamentos e interações
   ux-psychology.md             princípios de psicologia aplicados ao design
@@ -34,10 +33,11 @@ docs/INSTALACAO.md             manual de instalação
 
 ## Publicar uma nova versão
 1. Atualize a versão em `.claude-plugin/plugin.json` e `.claude-plugin/marketplace.json`.
-2. Crie e envie uma tag: `git tag v3.6.0 && git push origin v3.6.0`.
+2. Crie e envie uma tag: `git tag v3.7.0 && git push origin v3.7.0`.
 3. O GitHub Actions gera o `product-experience.zip` e o anexa ao Release.
 
 ## Histórico
+- **v3.7.0:** skill coordenadora e cinco especialidades independentes, execução sequencial em pedidos completos e sugestões numeradas.
 - **v3.6.0:** avaliação sistemática por tela para specs e análises, incluindo componentes, comportamento, acessibilidade, design, responsividade e motion; matriz de decisões, evidências e critérios de aceite.
 - **v3.5.1:** análise sistemática de todo o repertório vigente, inclusive critérios não numerados e futuras adições.
 - **v3.5.0:** princípios de psicologia e design incorporados ao repertório contextual.

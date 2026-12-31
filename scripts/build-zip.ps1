@@ -1,6 +1,6 @@
 # Gera dois pacotes em dist\:
-#  - product-experience.zip        skill solta (claude.ai): pasta product-experience/ no topo
-#  - product-experience-plugin.zip formato plugin (ChatGPT): .claude-plugin/plugin.json + skills/product-experience/
+#  - product-experience.zip        somente coordenadora (claude.ai não validado): pasta product-experience/ no topo
+#  - product-experience-plugin.zip formato plugin: manifesto e todas as seis skills
 # Usa barras "/" nos caminhos internos (Compress-Archive do PowerShell 5.1 usa "\", o que quebra uploads).
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
@@ -30,5 +30,9 @@ New-Zip (Join-Path $dist 'product-experience.zip') ($skillFiles | ForEach-Object
     @{ File = $_.File; Name = "product-experience/$($_.Rel)" } })
 
 $pluginEntries = @(@{ File = (Join-Path $root '.claude-plugin\plugin.json'); Name = '.claude-plugin/plugin.json' })
-$pluginEntries += $skillFiles | ForEach-Object { @{ File = $_.File; Name = "skills/product-experience/$($_.Rel)" } }
+$skillsRoot = Join-Path $root 'skills'
+$pluginEntries += Get-ChildItem $skillsRoot -Recurse -File | ForEach-Object {
+    $rel = $_.FullName.Substring($skillsRoot.Length + 1) -replace '\\', '/'
+    @{ File = $_.FullName; Name = "skills/$rel" }
+}
 New-Zip (Join-Path $dist 'product-experience-plugin.zip') $pluginEntries
