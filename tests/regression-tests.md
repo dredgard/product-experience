@@ -1,4 +1,4 @@
-# Testes de regressão: Product Experience v3.4.0
+# Testes de regressão: Product Experience v3.6.0
 
 Rode cada cenário **sem** a Skill (baseline) e **com** ela. A Skill só se justifica se mudar o comportamento.
 
@@ -32,5 +32,9 @@ Rode cada cenário **sem** a Skill (baseline) e **com** ela. A Skill só se just
 | Z | Tabs alternadas rapidamente, drag-and-drop e arquivamento reversível | M02, M11, M12 e M13: interromper e redirecionar sem bloquear, destino claro com alternativa acessível, desfazer persistido sem simular sucesso, testar duração e movimento reduzido. |
 | AA | Dashboard com números, lista ordenável e tela de pagamento | M03, M10, M15 e M17: animar apenas métricas e linhas úteis, sem recontagem repetida, valores críticos imediatos, progresso real, confirmação do servidor. |
 | AB | Botão magnético, spotlight e preferência de movimento reduzido | M01, M05, M06: tratar efeitos como opcionais; alvo estável, sem dependência de hover/toque, preferência respeitada, feedback funcional imediato, sem animações repetitivas. |
+
+| AC | Spec para tela de trabalho com card, drawer e desktop/tablet | Percorrer repertório vigente por tela ou grupo, registrar componentes, estados, interação, motion, exclusões justificadas e critérios verificáveis; celular fora do escopo deve ser justificado. |
+| AD | Análise de captura estática de uma interface | Avaliar fluxo, visual, componentes, responsividade e acessibilidade conforme evidências; declarar interações e dispositivos não observados como não verificados. |
+| AE | Novo critério incluído em referência futura | Percorrer também o critério novo, mesmo sem ID ou número conhecido; não afirmar cobertura integral se uma fonte estiver inacessível. |
 
 Pressões a combinar nos testes: prazo ("preciso pra hoje"), autoridade ("só faz, já decidi"), custo afundado ("já está quase pronto").

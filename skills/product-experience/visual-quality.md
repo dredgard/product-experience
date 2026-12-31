@@ -79,6 +79,10 @@ Priorize densidade adequada à tarefa em sistemas operacionais, legibilidade e e
 | Tela | Objetivo | Ação primária | Estados cobertos | Mockup (caminho verificado) |
 ### Jornadas
 <fluxos ponta a ponta, incluindo retorno, cancelamento e recuperação de erro>
+### Componentes e interações por tela ou grupo equivalente
+| Tela / componente | Aparência e hierarquia | Estados e gatilhos | Resposta, erro e recuperação | Desktop / tablet / celular | Motion e alternativa reduzida | Critério de aceite |
+|---|---|---|---|---|---|---|
+<avaliar sistematicamente todo o repertório vigente de interaction-design.md e demais referências; registrar decisões, exclusões justificadas e itens não verificados; agrupar equivalentes e vincular evidências>
 ### Responsivo
 <dispositivos e breakpoints representativos; o que muda e por quê>
 ### Textos da interface
